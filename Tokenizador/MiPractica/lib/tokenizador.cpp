@@ -16,11 +16,11 @@ using namespace std;
 #define likely(x)       __builtin_expect(!!(x), 1)
 #define unlikely(x)     __builtin_expect(!!(x), 0)
 
-// =========================================================================
 // MÉTODOS PRIVADOS
-// =========================================================================
 
 void Tokenizador::generarMapaPropiedades() {
+    // Rellena el mapa de propiedades haciendo OR con las propiedades que cumple.
+
     std::memset(propiedades, 0, sizeof(propiedades));
 
     for (int i = '0'; i <= '9'; ++i) propiedades[i] |= ES_DIGITO;
@@ -38,6 +38,8 @@ void Tokenizador::generarMapaPropiedades() {
 }
 
 char Tokenizador::normalizar(unsigned char c) const {
+    // Pasa a minúsculas y quita acentos si se pide.
+
     if (!pasarAminuscSinAcentos) return c;
     if (c >= 'A' && c <= 'Z') return c + 32;
 
@@ -59,9 +61,7 @@ char Tokenizador::normalizar(unsigned char c) const {
     return c;
 }
 
-// =========================================================================
-// CONSTRUCTORES & OPERADORES
-// =========================================================================
+// CONSTRUCTORES y OPERADORES
 
 Tokenizador::Tokenizador() {
     casosEspeciales = true;
@@ -94,11 +94,11 @@ Tokenizador& Tokenizador::operator=(const Tokenizador& otro) {
     return *this;
 }
 
-// =========================================================================
-// PUBLIC METHODS
-// =========================================================================
+// MÉTODOS PÚBLICOS
 
 void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
+    // Establece los delimitadores sin repretidos
+
     string filtrados;
     bool yaVisto[256] = {false}; 
     for (unsigned char c : nuevoDelimiters) {
@@ -112,6 +112,8 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
 }
 
 void Tokenizador::AnyadirDelimitadoresPalabra(const string& nuevoDelimiters) {
+    // Añade nuevos delimitadores sin repetir
+
     string temp = this->delimiters;
     for (unsigned char c : nuevoDelimiters) {
         if (!(propiedades[c] & ES_DELIMITADOR)) {
@@ -127,9 +129,7 @@ bool Tokenizador::CasosEspeciales() { return casosEspeciales; }
 void Tokenizador::PasarAminuscSinAcentos(const bool& nuevoPasarAminuscSinAcentos) { pasarAminuscSinAcentos = nuevoPasarAminuscSinAcentos; }
 bool Tokenizador::PasarAminuscSinAcentos() { return pasarAminuscSinAcentos; }
 
-// =========================================================================
-// TOKENIZACIÓN (LOGICA PRINCIPAL CORREGIDA)
-// =========================================================================
+// TOKENIZAR
 
 void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
     tokens.clear();
@@ -148,15 +148,15 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
         if (c == '\n' || c == '\r') esDelim = true;
         if (casosEspeciales && c == ' ') esDelim = true;
 
-        // --- CAMINO RÁPIDO: NO ES DELIMITADOR ---
+        // No es delimitador -> guardar y siguiente
         if (likely(!esDelim)) {
             buffer.push_back(normalizar(c));
             i++;
             continue;
         }
 
-        // --- ES DELIMITADOR ---
-        if (!casosEspeciales) {
+        // Es limitador
+        if (!casosEspeciales) { // Caso no especial
             if (!buffer.empty()) {
                 tokens.push_back(buffer);
                 buffer.clear();
@@ -165,28 +165,25 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             continue;
         }
 
-        // --- HEURÍSTICAS DE CASOS ESPECIALES ---
+        // Casos especiales
         bool consumido = false;
 
-        // 1. URL
+        // URL
         if ((mask & ES_URL_SAFE)) {
+            // Comprobar si el buffer empieza como una URL: http, https o ftp
             size_t blen = buffer.length();
             bool esPrefijoUrl = false;
             if (blen >= 4 && buffer.substr(blen-4) == "http") esPrefijoUrl = true; 
             else if (blen >= 5 && buffer.substr(blen-5) == "https") esPrefijoUrl = true;
             else if (blen >= 3 && buffer.substr(blen-3) == "ftp") esPrefijoUrl = true;
 
-            if (esPrefijoUrl) {
-                // REGLA CRÍTICA URL01: Debe haber un carácter válido DESPUÉS.
-                // Si estamos al final del string (i + 1 >= len), NO se cumple la regla.
+            if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
                 if (i + 1 < len) {
                     unsigned char nextC = (unsigned char)str[i+1];
                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
                     if (nextC == '\n' || nextC == '\r' || nextC == ' ') nextEsDelim = true;
                     bool nextEsUrlSafe = (propiedades[nextC] & ES_URL_SAFE);
 
-                    // Si el siguiente es delimitador inseguro (ej: espacio), no entramos.
-                    // Si el siguiente es delimitador seguro (ej: /), entramos.
                     if (!nextEsDelim || nextEsUrlSafe) {
                         buffer.push_back(c); 
                         i++;
@@ -207,25 +204,23 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             }
         }
 
-        // 2. NÚMEROS
+        // NÚMEROS
         if (!consumido && (mask & TRIGGER_NUM)) {
+            // Mira si está rodeado de dígitos (atrás en el buffer y adelante
             bool inicioNumero = buffer.empty(); 
             bool anteriorEsDigito = (!buffer.empty() && std::isdigit(buffer.back()));
             bool siguienteEsDigito = (i + 1 < len && std::isdigit((unsigned char)str[i+1]));
 
             if ((anteriorEsDigito && siguienteEsDigito) || (inicioNumero && siguienteEsDigito)) {
-                // Validación estricta de pureza hacia adelante
+                
                 bool esNumeroValido = true;
                 int k = i + 1;
                 while (k < len) {
                     unsigned char look = (unsigned char)str[k];
                     if (look == ' ' || look == '\n' || look == '\r') break;
                     
-                    bool esDelimFuerte = (propiedades[look] & ES_DELIMITADOR);
-                    // Si es delimitador y NO es separador numérico, corta el número
-                    if (esDelimFuerte && look != '.' && look != ',') break; 
-                    
-                    // Si encontramos letras u otros símbolos NO numéricos, invalidamos
+                    bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
+                    if (esDelimN && look != '.' && look != ',') break;
                     if (!std::isdigit(look) && look != '.' && look != ',') {
                         esNumeroValido = false;
                         break;
@@ -234,7 +229,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                 }
 
                 if (esNumeroValido) {
-                    if (inicioNumero) buffer.push_back('0'); 
+                    if (inicioNumero) buffer.push_back('0');
                     buffer.push_back(c);
                     i++;
                     while (i < len && std::isdigit((unsigned char)str[i])) {
@@ -246,18 +241,13 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             }
         }
 
-        // 3. E-MAIL
+        // E-MAIL
         if (!consumido && (mask & TRIGGER_EMAIL)) { 
             if (!buffer.empty() && buffer.find('@') == string::npos && i + 1 < len) {
                 
-                // REGLA DE PUREZA DEL PREFIJO (SOLUCIÓN A NUMERO03 Y EMAIL01):
-                // Si el buffer ya contiene delimitadores (ej: "10.00" tiene un punto),
-                // significa que esos delimitadores fueron consumidos por otra regla 
-                // de mayor prioridad (Números o Acrónimos).
-                // El Email tiene menor prioridad, así que NO puede "robar" ese token.
+                // Comprobar prefijo sin delimitadores
                 bool prefijoLimpio = true;
                 for (char bChar : buffer) {
-                    // Importante: Casteo a unsigned char para evitar índices negativos
                     if (propiedades[(unsigned char)bChar] & ES_DELIMITADOR) {
                         prefijoLimpio = false;
                         break;
@@ -267,13 +257,13 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                 if (prefijoLimpio) {
                     bool esEmailValido = true;
                     
-                    // No puede empezar inmediatamente por delimitador inválido
+                    // Comprobar que no haya un delimitador en el siguiennte al @
                     unsigned char checkNext = (unsigned char)str[i+1];
                     bool nextIsDelimIni = (propiedades[checkNext] & ES_DELIMITADOR);
                     if (checkNext == ' ' || checkNext == '\n' || checkNext == '\r') nextIsDelimIni = true;
                     if (nextIsDelimIni) esEmailValido = false;
 
-                    // No puede haber un segundo @ más adelante
+                    // Revisar lo que viene para ver si es un email(como 2º @)
                     if (esEmailValido) {
                         int k = i + 1;
                         while (k < len) {
@@ -289,6 +279,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                         }
                     }
 
+                    // Ahora sí a consumir
                     if (esEmailValido) {
                         buffer.push_back(c);
                         i++;
@@ -319,39 +310,37 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             }
         }
 
-        // 4. ACRÓNIMOS
+        // ACRÓNIMOS
         if (!consumido && (mask & TRIGGER_ACRO)) { 
             if (!buffer.empty() && i + 1 < len) {
-                 if ((unsigned char)str[i+1] != '.') {
-                     unsigned char nextC = (unsigned char)str[i+1];
-                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
-                     if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
+                if ((unsigned char)str[i+1] != '.') {
+                    unsigned char nextC = (unsigned char)str[i+1];
+                    bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
+                    if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
 
-                     if (!nextEsDelim) {
-                         buffer.push_back(c); 
-                     }
-                     i++; 
-                     consumido = true;
+                    if (!nextEsDelim) buffer.push_back(c);
+                    i++;
+                    consumido = true;
                  }
             }
         }
 
-        // 5. MULTIPALABRA
+        // MULTIPALABRA
         if (!consumido && (mask & TRIGGER_MULTI)) { 
-             if (!buffer.empty() && i + 1 < len) {
-                 unsigned char nextC = (unsigned char)str[i+1];
-                 bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
-                 if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
+            if (!buffer.empty() && i + 1 < len) {
+                unsigned char nextC = (unsigned char)str[i+1];
+                bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
+                if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
                  
-                 if (!nextEsDelim) {
-                     buffer.push_back(c);
-                     i++;
-                     consumido = true;
-                 }
-             }
+                if (!nextEsDelim) {
+                    buffer.push_back(c);
+                    i++;
+                    consumido = true;
+                }
+            }
         }
 
-        // --- FINALIZACIÓN DE TOKEN ---
+        // Pushear token
         if (!consumido) {
             if (!buffer.empty()) {
                 tokens.push_back(buffer);
@@ -361,14 +350,10 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
         }
     }
 
-    if (!buffer.empty()) {
-         tokens.push_back(buffer);
-    }
+    if (!buffer.empty()) tokens.push_back(buffer);
 }
 
-// =========================================================================
 // MÉTODOS DE FICHEROS
-// =========================================================================
 
 bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
     struct stat info;
@@ -393,7 +378,7 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
         if (cadena.length() != 0) {
             Tokenizar(cadena, tokens);
             for (const string& t : tokens) {
-                f << t << endl; 
+                f << t << '\n'; // MEJORA endl -> '\n'
             }
         }
     }
