@@ -1,9 +1,4 @@
-/**
- * tokenizador.cpp
- * Versión Final Corregida - Heurísticas con Look-Ahead
- */
-
-#include "tokenizador.h"
+#include "./../include/tokenizador.h"
 #include <iostream>
 #include <fstream>
 #include <cstring>
@@ -17,11 +12,10 @@ using namespace std;
 #define unlikely(x)     __builtin_expect(!!(x), 0)
 
 // MÉTODOS PRIVADOS
-
 void Tokenizador::generarMapaPropiedades() {
     // Rellena el mapa de propiedades haciendo OR con las propiedades que cumple.
 
-    std::memset(propiedades, 0, sizeof(propiedades));
+    std::memset(propiedades, 0, sizeof(propiedades)); // Poner todo a 0
 
     for (int i = '0'; i <= '9'; ++i) propiedades[i] |= ES_DIGITO;
 
@@ -35,12 +29,101 @@ void Tokenizador::generarMapaPropiedades() {
         if (c == '@') propiedades[c] |= TRIGGER_EMAIL;
         if (c == '-') propiedades[c] |= TRIGGER_MULTI;
     }
+
+    propiedades['\n'] |= ES_DELIMITADOR;
+    propiedades['\r'] |= ES_DELIMITADOR;
+
+    if (casosEspeciales) {
+        propiedades[' '] |= ES_DELIMITADOR;
+    }
 }
 
-char Tokenizador::normalizar(unsigned char c) const {
+unsigned char Tokenizador::mapaConversion[256];
+
+void Tokenizador::regenerarMapaConversion() {
+
+    for (int i = 0; i < 256; ++i) {
+        mapaConversion[i] = (unsigned char)i;
+    }
+
+    for (int i = 'A'; i <= 'Z'; ++i) {
+        mapaConversion[i] = i + 32;
+    }
+    
+    // --- GRUPO A (À-Å, à-å) ---
+    mapaConversion[192] = 'a'; // À
+    mapaConversion[193] = 'a'; // Á
+    mapaConversion[194] = 'a'; // Â
+    mapaConversion[195] = 'a'; // Ã
+    mapaConversion[196] = 'a'; // Ä
+    mapaConversion[197] = 'a'; // Å
+    mapaConversion[224] = 'a'; // à
+    mapaConversion[225] = 'a'; // á
+    mapaConversion[226] = 'a'; // â
+    mapaConversion[227] = 'a'; // ã
+    mapaConversion[228] = 'a'; // ä
+    mapaConversion[229] = 'a'; // å
+
+    // --- GRUPO E (È-Ë, è-ë) ---
+    mapaConversion[200] = 'e'; // È
+    mapaConversion[201] = 'e'; // É
+    mapaConversion[202] = 'e'; // Ê
+    mapaConversion[203] = 'e'; // Ë
+    mapaConversion[232] = 'e'; // è
+    mapaConversion[233] = 'e'; // é
+    mapaConversion[234] = 'e'; // ê
+    mapaConversion[235] = 'e'; // ë
+
+    // --- GRUPO I (Ì-Ï, ì-ï) ---
+    mapaConversion[204] = 'i'; // Ì
+    mapaConversion[205] = 'i'; // Í
+    mapaConversion[206] = 'i'; // Î
+    mapaConversion[207] = 'i'; // Ï
+    mapaConversion[236] = 'i'; // ì
+    mapaConversion[237] = 'i'; // í
+    mapaConversion[238] = 'i'; // î
+    mapaConversion[239] = 'i'; // ï
+
+    // --- GRUPO O (Ò-Ö, Ø, ò-ö, ø) ---
+    mapaConversion[210] = 'o'; // Ò
+    mapaConversion[211] = 'o'; // Ó
+    mapaConversion[212] = 'o'; // Ô
+    mapaConversion[213] = 'o'; // Õ
+    mapaConversion[214] = 'o'; // Ö
+    // 215 es el signo de multiplicación (×), no se toca o se considera delimitador según configuración
+    mapaConversion[216] = 'o'; // Ø (O barrada) -> o
+    mapaConversion[242] = 'o'; // ò
+    mapaConversion[243] = 'o'; // ó
+    mapaConversion[244] = 'o'; // ô
+    mapaConversion[245] = 'o'; // õ
+    mapaConversion[246] = 'o'; // ö
+    // 247 es división (÷)
+    mapaConversion[248] = 'o'; // ø
+
+    // --- GRUPO U (Ù-Ü, ù-ü) ---
+    mapaConversion[217] = 'u'; // Ù
+    mapaConversion[218] = 'u'; // Ú
+    mapaConversion[219] = 'u'; // Û
+    mapaConversion[220] = 'u'; // Ü
+    mapaConversion[249] = 'u'; // ù
+    mapaConversion[250] = 'u'; // ú
+    mapaConversion[251] = 'u'; // û
+    mapaConversion[252] = 'u'; // ü
+
+    // --- GRUPO Y (Ý, ý, ÿ) ---
+    mapaConversion[221] = 'y'; // Ý
+    mapaConversion[253] = 'y'; // ý
+    mapaConversion[255] = 'y'; // ÿ
+
+    // --- CASOS ESPECIALES (Ñ y Ç) ---
+    // Conservamos la letra pero la pasamos a minúscula
+    mapaConversion[209] = 241; // Ñ -> ñ (241)
+    mapaConversion[199] = 231; // Ç -> ç (231)
+}
+
+char Tokenizador::normalizar(unsigned char &c) const {
     // Pasa a minúsculas y quita acentos si se pide.
 
-    if (!pasarAminuscSinAcentos) return c;
     if (c >= 'A' && c <= 'Z') return c + 32;
 
     switch (c) {
@@ -100,6 +183,7 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
     // Establece los delimitadores sin repretidos
 
     string filtrados;
+    filtrados.reserve(nuevoDelimiters.length());
     bool yaVisto[256] = {false}; 
     for (unsigned char c : nuevoDelimiters) {
         if (!yaVisto[c]) {
@@ -114,17 +198,24 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
 void Tokenizador::AnyadirDelimitadoresPalabra(const string& nuevoDelimiters) {
     // Añade nuevos delimitadores sin repetir
 
-    string temp = this->delimiters;
+    string temp;
+    temp.reserve(delimiters.length() + nuevoDelimiters.length());
+    temp.append(this->delimiters);
     for (unsigned char c : nuevoDelimiters) {
         if (!(propiedades[c] & ES_DELIMITADOR)) {
-            temp += (char)c;
+            temp.push_back((char)c);
         }
     }
     DelimitadoresPalabra(temp);
 }
 
 string Tokenizador::DelimitadoresPalabra() const { return delimiters; }
-void Tokenizador::CasosEspeciales(const bool& nuevoCasosEspeciales) { casosEspeciales = nuevoCasosEspeciales; }
+void Tokenizador::CasosEspeciales(const bool& nuevoCasosEspeciales) {
+    if (casosEspeciales != nuevoCasosEspeciales) {
+        casosEspeciales = nuevoCasosEspeciales;
+        generarMapaPropiedades();
+    }
+}
 bool Tokenizador::CasosEspeciales() { return casosEspeciales; }
 void Tokenizador::PasarAminuscSinAcentos(const bool& nuevoPasarAminuscSinAcentos) { pasarAminuscSinAcentos = nuevoPasarAminuscSinAcentos; }
 bool Tokenizador::PasarAminuscSinAcentos() { return pasarAminuscSinAcentos; }
@@ -134,23 +225,23 @@ bool Tokenizador::PasarAminuscSinAcentos() { return pasarAminuscSinAcentos; }
 void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
     tokens.clear();
     string buffer;
-    buffer.reserve(200); 
+    buffer.reserve(16); 
 
     int len = str.length();
     int i = 0;
+
+    const unsigned char* mapaRapido = mapaConversion;
 
     while (i < len) {
         unsigned char c = (unsigned char)str[i];
         unsigned char mask = propiedades[c];
 
-        // 1. Detectar si es delimitador base
         bool esDelim = (mask & ES_DELIMITADOR);
-        if (c == '\n' || c == '\r') esDelim = true;
-        if (casosEspeciales && c == ' ') esDelim = true;
 
         // No es delimitador -> guardar y siguiente
         if (likely(!esDelim)) {
-            buffer.push_back(normalizar(c));
+            //buffer.push_back(mapaRapido[c]);
+            buffer.push_back(!pasarAminuscSinAcentos? normalizar(c): c);
             i++;
             continue;
         }
@@ -173,15 +264,14 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             // Comprobar si el buffer empieza como una URL: http, https o ftp
             size_t blen = buffer.length();
             bool esPrefijoUrl = false;
-            if (blen >= 4 && buffer.substr(blen-4) == "http") esPrefijoUrl = true; 
-            else if (blen >= 5 && buffer.substr(blen-5) == "https") esPrefijoUrl = true;
-            else if (blen >= 3 && buffer.substr(blen-3) == "ftp") esPrefijoUrl = true;
+            if (blen >= 4 && buffer.compare(blen-4, 4, "http") == 0) esPrefijoUrl = true;
+            else if (blen >= 5 && buffer.compare(blen-5, 5, "https") == 0) esPrefijoUrl = true;
+            else if (blen >= 3 && buffer.compare(blen-3, 3, "ftp") == 0) esPrefijoUrl = true;
 
             if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
                 if (i + 1 < len) {
                     unsigned char nextC = (unsigned char)str[i+1];
                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
-                    if (nextC == '\n' || nextC == '\r' || nextC == ' ') nextEsDelim = true;
                     bool nextEsUrlSafe = (propiedades[nextC] & ES_URL_SAFE);
 
                     if (!nextEsDelim || nextEsUrlSafe) {
@@ -193,7 +283,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                             
                             // Break si es delim Y NO es safe
                             if ((nM & ES_DELIMITADOR) && !(nM & ES_URL_SAFE)) break;
-                            if (nC == ' ' || nC == '\n' || nC == '\r') break;
 
                             buffer.push_back(nC);
                             i++;
@@ -217,7 +306,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                 int k = i + 1;
                 while (k < len) {
                     unsigned char look = (unsigned char)str[k];
-                    if (look == ' ' || look == '\n' || look == '\r') break;
                     
                     bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
                     if (esDelimN && look != '.' && look != ',') break;
@@ -260,7 +348,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                     // Comprobar que no haya un delimitador en el siguiennte al @
                     unsigned char checkNext = (unsigned char)str[i+1];
                     bool nextIsDelimIni = (propiedades[checkNext] & ES_DELIMITADOR);
-                    if (checkNext == ' ' || checkNext == '\n' || checkNext == '\r') nextIsDelimIni = true;
+                    nextIsDelimIni = true;
                     if (nextIsDelimIni) esEmailValido = false;
 
                     // Revisar lo que viene para ver si es un email(como 2º @)
@@ -268,7 +356,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                         int k = i + 1;
                         while (k < len) {
                             unsigned char look = (unsigned char)str[k];
-                            if (look == ' ' || look == '\n' || look == '\r') break;
                             if (look == '@') { esEmailValido = false; break; } 
                             
                             if (propiedades[look] & ES_DELIMITADOR) {
@@ -287,7 +374,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                             unsigned char nC = (unsigned char)str[i];
                             
                             bool esDelimLocal = (propiedades[nC] & ES_DELIMITADOR);
-                            if (nC == ' ' || nC == '\n' || nC == '\r') esDelimLocal = true;
 
                             if (esDelimLocal) {
                                 bool esExcep = (nC == '.' || nC == '-' || nC == '_');
@@ -297,7 +383,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                                 if (i + 1 >= len) break;
                                 unsigned char nextC2 = (unsigned char)str[i+1];
                                 bool nextIsDelim2 = (propiedades[nextC2] & ES_DELIMITADOR);
-                                if (nextC2 == ' ' || nextC2 == '\n' || nextC2 == '\r') nextIsDelim2 = true;
                                 
                                 if (nextIsDelim2) break; 
                             }
@@ -316,7 +401,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                 if ((unsigned char)str[i+1] != '.') {
                     unsigned char nextC = (unsigned char)str[i+1];
                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
-                    if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
 
                     if (!nextEsDelim) buffer.push_back(c);
                     i++;
@@ -330,7 +414,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             if (!buffer.empty() && i + 1 < len) {
                 unsigned char nextC = (unsigned char)str[i+1];
                 bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
-                if (nextC == ' ' || nextC == '\n' || nextC == '\r') nextEsDelim = true;
                  
                 if (!nextEsDelim) {
                     buffer.push_back(c);

@@ -38,7 +38,7 @@ private:
     bool casosEspeciales;
     bool pasarAminuscSinAcentos;
 
-    // --- ESTRUCTURAS DE OPTIMIZACIÓN (Bitmasks) ---
+    // Bitmasks
     unsigned char propiedades[256]; 
 
     static const unsigned char ES_DELIMITADOR = 0x01; 
@@ -50,7 +50,10 @@ private:
     static const unsigned char TRIGGER_MULTI  = 0x40; 
 
     void generarMapaPropiedades(); 
-    char normalizar(unsigned char c) const; 
+    char normalizar(unsigned char &c) const; 
+
+    static unsigned char mapaConversion[256]; // La tabla mágica
+    void regenerarMapaConversion();    // Se llama desde el constructor y los setters
 };
 
 #endif // TOKENIZADOR_H
