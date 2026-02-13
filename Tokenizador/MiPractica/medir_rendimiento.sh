@@ -1,12 +1,16 @@
 #!/bin/bash
 
-# Compilar el medidor de memoria
-g++ src/memory.cpp -o medidor_memoria 2>/dev/null
 
-# Compilar el medidor de rendimiento (incluyendo carpetas de cabeceras)
-g++ -g -Iinclude src/medir.cpp lib/tokenizador.cpp -o medir_rendimiento
+g++ mediciones/memory.cpp -o medidor_memoria 2>/dev/null
+g++ -o medir_tiempo mediciones/tiempo.cpp
+g++ -g -Iinclude mediciones/main_minimal.cpp lib/tokenizador.cpp -o main
 
-# Ejecutar el medidor de memoria pasando el otro binario como argumento
-./medidor_memoria ./medir_rendimiento
+./medir_tiempo ./main
 
-rm medidor_memoria medir_rendimiento
+echo ""
+echo "=== MEMORIA ==="
+# Aquí sí usamos el medidor del profesor sobre el ejecutable ligero
+./medidor_memoria ./main
+
+
+rm main medidor_memoria medir_tiempo

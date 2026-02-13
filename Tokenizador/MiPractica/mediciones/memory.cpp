@@ -148,7 +148,7 @@ int main (int argc, char **argv, char **envp)
         if (v < 0)
           error("error despues de waitpid\n");
       } while (v == 0);
-      fprintf(stderr, "\nMemoria total usada: %d Kbytes\n", mem);
+      fprintf(stderr, "Memoria total usada: %d Kbytes\n", mem);
       fprintf(stderr, "  \"   de datos: %d Kbytes\n", max_data);
       fprintf(stderr, "  \"    de pila: %d Kbytes\n", max_stack);
     }

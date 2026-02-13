@@ -54,6 +54,7 @@ private:
 
     static unsigned char mapaConversion[256]; // La tabla mágica
     void regenerarMapaConversion();    // Se llama desde el constructor y los setters
+    void TokenizarStream(const std::string& str, std::ostream& salida) const;
 };
 
 #endif // TOKENIZADOR_H

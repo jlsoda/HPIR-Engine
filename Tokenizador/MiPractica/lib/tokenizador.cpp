@@ -455,6 +455,8 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
         cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
         return false;
     }
+    
+    /*
     string cadena;
     list<string> tokens;
     while (getline(i, cadena)) {
@@ -465,6 +467,17 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
             }
         }
     }
+    */
+
+    char bufferSalida[8192];  // En el stack, no en heap
+    f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
+    
+    string cadena;
+    while (getline(i, cadena)) {
+        if (!cadena.empty()) {
+            TokenizarStream(cadena, f);  // ← Sin lista intermedia
+        }
+    }
     return true;
 }
 
@@ -473,7 +486,208 @@ bool Tokenizador::Tokenizar(const string& i) const {
     return Tokenizar(i, f);
 }
 
+void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
+    string buffer;
+    buffer.reserve(16);
+    
+    int len = str.length();
+    int i = 0;
+
+    while (i < len) {
+        unsigned char c = (unsigned char)str[i];
+        unsigned char mask = propiedades[c];
+        bool esDelim = (mask & ES_DELIMITADOR);
+
+        if (likely(!esDelim)) {
+            buffer.push_back(!pasarAminuscSinAcentos? normalizar(c): c);
+            i++;
+            continue;
+        }
+
+        // ... TODA tu lógica de casos especiales ...
+        bool consumido = false;
+
+        // URL
+        if ((mask & ES_URL_SAFE)) {
+            // Comprobar si el buffer empieza como una URL: http, https o ftp
+            size_t blen = buffer.length();
+            bool esPrefijoUrl = false;
+            if (blen >= 4 && buffer.compare(blen-4, 4, "http") == 0) esPrefijoUrl = true;
+            else if (blen >= 5 && buffer.compare(blen-5, 5, "https") == 0) esPrefijoUrl = true;
+            else if (blen >= 3 && buffer.compare(blen-3, 3, "ftp") == 0) esPrefijoUrl = true;
+
+            if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
+                if (i + 1 < len) {
+                    unsigned char nextC = (unsigned char)str[i+1];
+                    bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
+                    bool nextEsUrlSafe = (propiedades[nextC] & ES_URL_SAFE);
+
+                    if (!nextEsDelim || nextEsUrlSafe) {
+                        buffer.push_back(c); 
+                        i++;
+                        while(i < len) {
+                            unsigned char nC = (unsigned char)str[i];
+                            unsigned char nM = propiedades[nC];
+                            
+                            // Break si es delim Y NO es safe
+                            if ((nM & ES_DELIMITADOR) && !(nM & ES_URL_SAFE)) break;
+
+                            buffer.push_back(nC);
+                            i++;
+                        }
+                        consumido = true;
+                    }
+                }
+            }
+        }
+
+        // NÚMEROS
+        if (!consumido && (mask & TRIGGER_NUM)) {
+            // Mira si está rodeado de dígitos (atrás en el buffer y adelante
+            bool inicioNumero = buffer.empty(); 
+            bool anteriorEsDigito = (!buffer.empty() && std::isdigit(buffer.back()));
+            bool siguienteEsDigito = (i + 1 < len && std::isdigit((unsigned char)str[i+1]));
+
+            if ((anteriorEsDigito && siguienteEsDigito) || (inicioNumero && siguienteEsDigito)) {
+                
+                bool esNumeroValido = true;
+                int k = i + 1;
+                while (k < len) {
+                    unsigned char look = (unsigned char)str[k];
+                    
+                    bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
+                    if (esDelimN && look != '.' && look != ',') break;
+                    if (!std::isdigit(look) && look != '.' && look != ',') {
+                        esNumeroValido = false;
+                        break;
+                    }
+                    k++;
+                }
+
+                if (esNumeroValido) {
+                    if (inicioNumero) buffer.push_back('0');
+                    buffer.push_back(c);
+                    i++;
+                    while (i < len && std::isdigit((unsigned char)str[i])) {
+                         buffer.push_back(str[i]);
+                         i++;
+                    }
+                    consumido = true;
+                }
+            }
+        }
+
+        // E-MAIL
+        if (!consumido && (mask & TRIGGER_EMAIL)) { 
+            if (!buffer.empty() && buffer.find('@') == string::npos && i + 1 < len) {
+                
+                // Comprobar prefijo sin delimitadores
+                bool prefijoLimpio = true;
+                for (char bChar : buffer) {
+                    if (propiedades[(unsigned char)bChar] & ES_DELIMITADOR) {
+                        prefijoLimpio = false;
+                        break;
+                    }
+                }
+
+                if (prefijoLimpio) {
+                    bool esEmailValido = true;
+                    
+                    // Comprobar que no haya un delimitador en el siguiennte al @
+                    unsigned char checkNext = (unsigned char)str[i+1];
+                    bool nextIsDelimIni = (propiedades[checkNext] & ES_DELIMITADOR);
+                    nextIsDelimIni = true;
+                    if (nextIsDelimIni) esEmailValido = false;
+
+                    // Revisar lo que viene para ver si es un email(como 2º @)
+                    if (esEmailValido) {
+                        int k = i + 1;
+                        while (k < len) {
+                            unsigned char look = (unsigned char)str[k];
+                            if (look == '@') { esEmailValido = false; break; } 
+                            
+                            if (propiedades[look] & ES_DELIMITADOR) {
+                                bool esExcep = (look == '.' || look == '-' || look == '_');
+                                if (!esExcep) break;
+                            }
+                            k++;
+                        }
+                    }
+
+                    // Ahora sí a consumir
+                    if (esEmailValido) {
+                        buffer.push_back(c);
+                        i++;
+                        while(i < len) {
+                            unsigned char nC = (unsigned char)str[i];
+                            
+                            bool esDelimLocal = (propiedades[nC] & ES_DELIMITADOR);
+
+                            if (esDelimLocal) {
+                                bool esExcep = (nC == '.' || nC == '-' || nC == '_');
+                                if (!esExcep) break; 
+                                
+                                // La excepción debe estar RODEADA
+                                if (i + 1 >= len) break;
+                                unsigned char nextC2 = (unsigned char)str[i+1];
+                                bool nextIsDelim2 = (propiedades[nextC2] & ES_DELIMITADOR);
+                                
+                                if (nextIsDelim2) break; 
+                            }
+                            buffer.push_back(nC);
+                            i++;
+                        }
+                        consumido = true;
+                    }
+                }
+            }
+        }
+
+        // ACRÓNIMOS
+        if (!consumido && (mask & TRIGGER_ACRO)) { 
+            if (!buffer.empty() && i + 1 < len) {
+                if ((unsigned char)str[i+1] != '.') {
+                    unsigned char nextC = (unsigned char)str[i+1];
+                    bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
+
+                    if (!nextEsDelim) buffer.push_back(c);
+                    i++;
+                    consumido = true;
+                 }
+            }
+        }
+
+        // MULTIPALABRA
+        if (!consumido && (mask & TRIGGER_MULTI)) { 
+            if (!buffer.empty() && i + 1 < len) {
+                unsigned char nextC = (unsigned char)str[i+1];
+                bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
+                 
+                if (!nextEsDelim) {
+                    buffer.push_back(c);
+                    i++;
+                    consumido = true;
+                }
+            }
+        }
+
+        if (!consumido) {
+            if (!buffer.empty()) {
+                salida << buffer << '\n';
+                buffer.clear();
+            }
+            i++;
+        }
+    }
+
+    if (!buffer.empty()) {
+        salida << buffer << '\n';
+    }
+}
+
 bool Tokenizador::TokenizarListaFicheros(const string& i) const {
+    // Tokeniza los archivos listados dentro del archivo pasado.
+
     ifstream lista(i.c_str());
     if (!lista) {
         cerr << "ERROR: No existe el archivo de lista: " << i << endl;
