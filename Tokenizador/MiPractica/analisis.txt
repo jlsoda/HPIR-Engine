@@ -1,0 +1,792 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 31.18      0.29     0.29                             _init
+ 16.13      0.44     0.15 56588490     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const
+  5.38      0.49     0.05 74397244     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const
+  5.38      0.54     0.05 56991823     0.00     0.00  unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&)
+  5.38      0.59     0.05   304441     0.00     0.00  Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const
+  4.30      0.63     0.04 19163787     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_length(unsigned long)
+  3.23      0.66     0.03 39518408     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const
+  3.23      0.69     0.03 17068958     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const
+  3.23      0.72     0.03 16147046     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+  2.69      0.74     0.03 56589207     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() const
+  2.15      0.77     0.02 19163787     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long)
+  2.15      0.79     0.02 17068958     0.00     0.00  std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&)
+  2.15      0.81     0.02 16455779     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const
+  2.15      0.82     0.02 16030059     0.00     0.00  Tokenizador::normalizar(unsigned char&) const
+  2.15      0.84     0.02        3     6.67     6.67  void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*)
+  1.61      0.86     0.01 35615992     0.00     0.00  std::char_traits<char>::assign(char&, char const&)
+  1.61      0.88     0.01 20707018     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const
+  1.08      0.89     0.01 17068958     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() const
+  1.08      0.90     0.01        1    10.00    10.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*)
+  1.08      0.91     0.01                             std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::clear()
+  0.54      0.91     0.01  5615589     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const
+  0.54      0.92     0.01   404054     0.00     0.00  std::char_traits<char>::length(char const*)
+  0.54      0.92     0.01   403333     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const
+  0.54      0.93     0.01   307300     0.00     0.00  std::__new_allocator<char>::deallocate(char*, unsigned long)
+  0.54      0.93     0.01   289460     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back()
+  0.00      0.93     0.00  2709424     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear()
+  0.00      0.93     0.00   870400     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const
+  0.00      0.93     0.00   614600     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator()
+  0.00      0.93     0.00   613179     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+  0.00      0.93     0.00   612479     0.00     0.00  std::__new_allocator<char>::~__new_allocator()
+  0.00      0.93     0.00   403333     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check(unsigned long, char const*) const
+  0.00      0.93     0.00   403333     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_limit(unsigned long, unsigned long) const
+  0.00      0.93     0.00   403333     0.00     0.00  std::char_traits<char>::compare(char const*, char const*, unsigned long)
+  0.00      0.93     0.00   308739     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__new_allocator<char>::allocate(unsigned long, void const*)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*)
+  0.00      0.93     0.00   307300     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
+  0.00      0.93     0.00   305881     0.00     0.00  std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&)
+  0.00      0.93     0.00   305881     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider()
+  0.00      0.93     0.00   305881     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data()
+  0.00      0.93     0.00   305881     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+  0.00      0.93     0.00   305161     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&)
+  0.00      0.93     0.00   305161     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string()
+  0.00      0.93     0.00   305159     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long)
+  0.00      0.93     0.00   289460     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long)
+  0.00      0.93     0.00     3586     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const
+  0.00      0.93     0.00     3580     0.00     0.00  std::char_traits<char>::copy(char*, char const*, unsigned long)
+  0.00      0.93     0.00     1435     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const
+  0.00      0.93     0.00     1434     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long)
+  0.00      0.93     0.00     1434     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+  0.00      0.93     0.00      720     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&)
+  0.00      0.93     0.00      717     0.00     0.84  Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+  0.00      0.93     0.00      717     0.00     0.84  Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+  0.00      0.93     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const
+  0.00      0.93     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&)
+  0.00      0.93     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&)
+  0.00      0.93     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+  0.00      0.93     0.00      146     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+  0.00      0.93     0.00      117     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_compare(unsigned long, unsigned long)
+  0.00      0.93     0.00       28     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char)
+  0.00      0.93     0.00        3     0.00     6.67  void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)
+  0.00      0.93     0.00        3     0.00     6.67  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+  0.00      0.93     0.00        3     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::_Guard(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)
+  0.00      0.93     0.00        3     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::~_Guard()
+  0.00      0.93     0.00        2     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const
+  0.00      0.93     0.00        2     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const
+  0.00      0.93     0.00        1     0.00     6.67  Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.93     0.00        1     0.00     6.67  Tokenizador::generarMapaPropiedades()
+  0.00      0.93     0.00        1     0.00     6.67  Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&)
+  0.00      0.93     0.00        1     0.00    10.00  Tokenizador::~Tokenizador()
+  0.00      0.93     0.00        1     0.00   600.00  Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+  0.00      0.93     0.00        1     0.00     0.00  std::less<char const*>::operator()(char const*, char const*) const
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long)
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end()
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin()
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.93     0.00        1     0.00    10.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*)
+  0.00      0.93     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2025 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 4 byte(s) for 1.08% of 0.93 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     67.7    0.00    0.63                 main [1]
+                0.00    0.60       1/1           Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.01       2/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.01       1/1           Tokenizador::~Tokenizador() [28]
+                0.00    0.01       1/1           Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [34]
+                0.00    0.00       2/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00       2/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.60       1/1           main [1]
+[2]     64.5    0.00    0.60       1         Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.60     717/717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [3]
+                0.00    0.00     717/5615589     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [38]
+                0.00    0.00     718/3586        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [56]
+                0.00    0.00       1/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00       1/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+-----------------------------------------------
+                0.00    0.60     717/717         Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+[3]     64.5    0.00    0.60     717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [3]
+                0.00    0.60     717/717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00     717/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+-----------------------------------------------
+                0.00    0.60     717/717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [3]
+[4]     64.5    0.00    0.60     717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+                0.05    0.55  304441/304441      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+                0.00    0.00  305817/5615589     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [38]
+                0.00    0.00     717/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00     717/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+                0.00    0.00    2151/3586        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [56]
+-----------------------------------------------
+                0.05    0.55  304441/304441      Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+[5]     64.5    0.05    0.55  304441         Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+                0.03    0.31 16147018/16147046     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+                0.01    0.11 20707018/20707018     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const [11]
+                0.02    0.00 16030059/16030059     Tokenizador::normalizar(unsigned char&) const [23]
+                0.01    0.01  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+                0.00    0.01 2709424/2709424     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [26]
+                0.00    0.01  304441/305159      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.01    0.00  289460/289460      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [32]
+                0.00    0.00 5019595/5615589     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [38]
+                0.00    0.00  304441/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00  560963/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00  304441/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+-----------------------------------------------
+                0.00    0.00      28/16147046     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [57]
+                0.03    0.31 16147018/16147046     Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[6]     37.0    0.03    0.31 16147046         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+                0.02    0.13 16147046/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.01    0.06 16147046/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.02    0.05 16147046/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.01    0.00 16147046/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.01    0.00 16147046/35615992     std::char_traits<char>::assign(char&, char const&) [25]
+                0.00    0.00     146/146         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+-----------------------------------------------
+                                                 <spontaneous>
+[7]     31.2    0.29    0.00                 _init [7]
+-----------------------------------------------
+                0.00    0.00    1435/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [54]
+                0.00    0.00  612868/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.04    0.02 16455779/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.10    0.05 39518408/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+[8]     24.2    0.15    0.07 56588490         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+                0.05    0.00 56588490/56991823     unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&) [15]
+                0.02    0.00 56588490/56589207     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() const [18]
+-----------------------------------------------
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [64]
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [29]
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       2/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [63]
+                0.00    0.00     717/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00    1435/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [54]
+                0.00    0.00    2868/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00  289460/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [32]
+                0.00    0.00  289460/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [46]
+                0.00    0.00  403333/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check(unsigned long, char const*) const [45]
+                0.00    0.00  806666/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_limit(unsigned long, unsigned long) const [43]
+                0.00    0.00  870400/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.01    0.06 16147046/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+                0.02    0.08 20707018/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const [11]
+[9]     20.1    0.03    0.16 39518408         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.10    0.05 39518408/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+-----------------------------------------------
+                0.00    0.00       1/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       1/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00    1434/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00    2138/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.02    0.13 16147046/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+[10]    16.6    0.02    0.13 16455779         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.03    0.04 16455779/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [13]
+                0.04    0.02 16455779/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+-----------------------------------------------
+                0.01    0.11 20707018/20707018     Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[11]    13.6    0.01    0.11 20707018         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const [11]
+                0.02    0.08 20707018/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.01    0.00 20707018/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       1/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       3/19163787     void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00     717/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [55]
+                0.00    0.00    1434/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00  305161/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+                0.00    0.01 2709424/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [26]
+                0.02    0.05 16147046/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+[12]     8.7    0.02    0.06 19163787         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.04    0.00 19163787/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_length(unsigned long) [16]
+                0.01    0.00 19163787/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.01    0.00 19163787/35615992     std::char_traits<char>::assign(char&, char const&) [25]
+-----------------------------------------------
+                0.00    0.00  613179/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.03    0.04 16455779/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+[13]     7.7    0.03    0.04 17068958         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [13]
+                0.01    0.02 17068958/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() const [17]
+                0.01    0.00 17068958/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [67]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [64]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [66]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [65]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [63]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       3/74397244     void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00     150/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00    1434/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00    3586/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [56]
+                0.00    0.00  289460/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [46]
+                0.00    0.00  305159/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00  307300/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [37]
+                0.00    0.00  403333/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+                0.01    0.00 16147046/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+                0.01    0.00 17068958/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [13]
+                0.01    0.00 19163787/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.01    0.00 20707018/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const [11]
+[14]     5.4    0.05    0.00 74397244         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00  403333/56991823     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+                0.05    0.00 56588490/56991823     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+[15]     5.4    0.05    0.00 56991823         unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&) [15]
+-----------------------------------------------
+                0.04    0.00 19163787/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+[16]     4.3    0.04    0.00 19163787         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_length(unsigned long) [16]
+-----------------------------------------------
+                0.01    0.02 17068958/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [13]
+[17]     3.2    0.01    0.02 17068958         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() const [17]
+                0.02    0.00 17068958/17068958     std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&) [22]
+-----------------------------------------------
+                0.00    0.00     717/56589207     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [58]
+                0.02    0.00 56588490/56589207     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+[18]     2.7    0.02    0.00 56589207         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() const [18]
+-----------------------------------------------
+                0.00    0.01       1/3           Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.01       2/3           main [1]
+[19]     2.2    0.00    0.02       3         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.02       3/3           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00       3/404054      std::char_traits<char>::length(char const*) [40]
+                0.00    0.00       3/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [83]
+                0.00    0.00       3/720         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [86]
+-----------------------------------------------
+                0.00    0.02       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+[20]     2.2    0.00    0.02       3         void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.02    0.00       3/3           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [21]
+                0.00    0.00       2/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.00    0.00       3/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00       3/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::_Guard(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) [88]
+                0.00    0.00       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::~_Guard() [89]
+                0.00    0.00       2/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*) [80]
+                0.00    0.00       2/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [78]
+-----------------------------------------------
+                0.02    0.00       3/3           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+[21]     2.2    0.02    0.00       3         void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [21]
+                0.00    0.00       3/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+-----------------------------------------------
+                0.02    0.00 17068958/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() const [17]
+[22]     2.2    0.02    0.00 17068958         std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&) [22]
+-----------------------------------------------
+                0.02    0.00 16030059/16030059     Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[23]     2.2    0.02    0.00 16030059         Tokenizador::normalizar(unsigned char&) const [23]
+-----------------------------------------------
+                0.01    0.01  403333/403333      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[24]     1.8    0.01    0.01  403333         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+                0.00    0.00  403333/404054      std::char_traits<char>::length(char const*) [40]
+                0.00    0.00  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_limit(unsigned long, unsigned long) const [43]
+                0.00    0.00  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check(unsigned long, char const*) const [45]
+                0.00    0.00  403333/56991823     unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&) [15]
+                0.00    0.00  403333/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00  403333/403333      std::char_traits<char>::compare(char const*, char const*, unsigned long) [76]
+                0.00    0.00     117/117         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_compare(unsigned long, unsigned long) [87]
+-----------------------------------------------
+                0.00    0.00  305159/35615992     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+                0.01    0.00 16147046/35615992     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+                0.01    0.00 19163787/35615992     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+[25]     1.6    0.01    0.00 35615992         std::char_traits<char>::assign(char&, char const&) [25]
+-----------------------------------------------
+                0.00    0.01 2709424/2709424     Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[26]     1.2    0.00    0.01 2709424         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [26]
+                0.00    0.01 2709424/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+-----------------------------------------------
+                0.00    0.00       1/305159      Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.00     717/305159      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+                0.00    0.01  304441/305159      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[27]     1.2    0.00    0.01  305159         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00  305159/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.00    0.00  305159/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.00    0.00  305159/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00  305159/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00  305159/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*) [80]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [78]
+-----------------------------------------------
+                0.00    0.01       1/1           main [1]
+[28]     1.1    0.00    0.01       1         Tokenizador::~Tokenizador() [28]
+                0.00    0.01       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*) [30]
+                0.00    0.00       1/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+-----------------------------------------------
+                0.01    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*) [30]
+[29]     1.1    0.01    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [29]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       1/404054      std::char_traits<char>::length(char const*) [40]
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+-----------------------------------------------
+                0.00    0.01       1/1           Tokenizador::~Tokenizador() [28]
+[30]     1.1    0.00    0.01       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*) [30]
+                0.01    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [29]
+-----------------------------------------------
+                                                 <spontaneous>
+[31]     1.1    0.01    0.00                 std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::clear() [31]
+-----------------------------------------------
+                0.01    0.00  289460/289460      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[32]     0.9    0.01    0.00  289460         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [32]
+                0.00    0.00  289460/289460      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [46]
+                0.00    0.00  289460/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00  289460/5615589     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [38]
+-----------------------------------------------
+                0.00    0.00       1/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00    2138/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00  305881/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+[33]     0.8    0.00    0.01  613179         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.00    0.01  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [37]
+                0.00    0.00  613179/17068958     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [13]
+-----------------------------------------------
+                0.00    0.01       1/1           main [1]
+[34]     0.7    0.00    0.01       1         Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [34]
+                0.00    0.01       1/1           Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.00       1/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+-----------------------------------------------
+                0.00    0.01       1/1           Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [34]
+[35]     0.7    0.00    0.01       1         Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.01       1/1           Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.00      28/28          std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [57]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [61]
+                0.00    0.00       1/305159      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00       1/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00       1/2           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [63]
+                0.00    0.00       1/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00       1/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+                0.00    0.00       1/2           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [65]
+-----------------------------------------------
+                0.00    0.01       1/1           Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+[36]     0.7    0.00    0.01       1         Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.01       1/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.00       1/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00       1/2           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [63]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [64]
+                0.00    0.00       1/2           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [65]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [67]
+                0.00    0.00       1/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.01  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+[37]     0.6    0.00    0.01  307300         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [37]
+                0.01    0.00  307300/307300      std::__new_allocator<char>::deallocate(char*, unsigned long) [39]
+                0.00    0.00  307300/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00  307300/614600      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() [74]
+-----------------------------------------------
+                0.00    0.00     717/5615589     Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.00  289460/5615589     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [32]
+                0.00    0.00  305817/5615589     Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+                0.00    0.00 5019595/5615589     Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[38]     0.5    0.01    0.00 5615589         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [38]
+-----------------------------------------------
+                0.01    0.00  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [37]
+[39]     0.5    0.01    0.00  307300         std::__new_allocator<char>::deallocate(char*, unsigned long) [39]
+-----------------------------------------------
+                0.00    0.00       1/404054      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [29]
+                0.00    0.00       3/404054      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.00     717/404054      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00  403333/404054      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+[40]     0.5    0.00    0.00  404054         std::char_traits<char>::length(char const*) [40]
+-----------------------------------------------
+                0.00    0.00       1/870400      Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.00       1/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00    4276/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00  560963/870400      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[41]     0.4    0.00    0.00  870400         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00  870400/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+-----------------------------------------------
+                0.00    0.00       1/305881      Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.00       1/305881      Tokenizador::~Tokenizador() [28]
+                0.00    0.00       1/305881      Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.00       1/305881      Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.00       2/305881      main [1]
+                0.00    0.00     717/305881      Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+                0.00    0.00     717/305881      Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [3]
+                0.00    0.00  304441/305881      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[42]     0.4    0.00    0.00  305881         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+                0.00    0.00  305881/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.00    0.00  305881/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [82]
+-----------------------------------------------
+                0.00    0.00  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+[43]     0.4    0.00    0.00  403333         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_limit(unsigned long, unsigned long) const [43]
+                0.00    0.00  806666/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+-----------------------------------------------
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       2/307300      void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+[44]     0.3    0.00    0.00  307300         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.00    0.00  612868/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+                0.00    0.00  307300/614600      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() [74]
+                0.00    0.00  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) [79]
+-----------------------------------------------
+                0.00    0.00  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+[45]     0.2    0.00    0.00  403333         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check(unsigned long, char const*) const [45]
+                0.00    0.00  403333/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+-----------------------------------------------
+                0.00    0.00  289460/289460      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [32]
+[46]     0.2    0.00    0.00  289460         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [46]
+                0.00    0.00  289460/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00  289460/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/305161      Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [34]
+                0.00    0.00       1/305161      Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+                0.00    0.00       1/305161      Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.00     717/305161      Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+                0.00    0.00  304441/305161      Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [5]
+[47]     0.1    0.00    0.00  305161         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+                0.00    0.00  305161/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00  305161/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [83]
+                0.00    0.00  305161/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [84]
+                0.00    0.00  305161/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.00       1/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       3/308739      void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [21]
+                0.00    0.00    1434/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00    2142/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+[48]     0.0    0.00    0.00  308739         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+                0.00    0.00  305159/35615992     std::char_traits<char>::assign(char&, char const&) [25]
+                0.00    0.00    3580/3580        std::char_traits<char>::copy(char*, char const*, unsigned long) [85]
+-----------------------------------------------
+                0.00    0.00     717/717         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [3]
+[49]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+                0.00    0.00     717/404054      std::char_traits<char>::length(char const*) [40]
+                0.00    0.00     717/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00     717/3586        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [56]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [58]
+                0.00    0.00     717/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.00     146/146         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+[50]     0.0    0.00    0.00     146         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00    2138/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.00    0.00    4276/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00    2138/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.00    0.00    2142/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+                0.00    0.00     150/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*) [80]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [78]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+[51]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+                0.00    0.00    1434/1434        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long) [52]
+                0.00    0.00     717/305159      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [55]
+                0.00    0.00     717/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.00    1434/1434        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+[52]     0.0    0.00    0.00    1434         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long) [52]
+                0.00    0.00    1434/1434        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00    1434/1435        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [54]
+-----------------------------------------------
+                0.00    0.00    1434/1434        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long) [52]
+[53]     0.0    0.00    0.00    1434         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) [53]
+                0.00    0.00    2868/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00    1434/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.00    0.00    1434/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00    1434/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00    1434/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+-----------------------------------------------
+                0.00    0.00       1/1435        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00    1434/1435        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long) [52]
+[54]     0.0    0.00    0.00    1435         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [54]
+                0.00    0.00    1435/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00    1435/56588490     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [8]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+[55]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [55]
+                0.00    0.00     717/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00     717/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [83]
+                0.00    0.00     717/720         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [86]
+-----------------------------------------------
+                0.00    0.00     717/3586        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00     718/3586        Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [2]
+                0.00    0.00    2151/3586        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [4]
+[56]     0.0    0.00    0.00    3586         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [56]
+                0.00    0.00    3586/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00      28/28          Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+[57]     0.0    0.00    0.00      28         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [57]
+                0.00    0.00      28/16147046     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) [6]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+[58]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [58]
+                0.00    0.00     717/56589207     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() const [18]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [61]
+[59]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [59]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [59]
+[60]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       1/613179      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [33]
+                0.00    0.00       1/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+                0.00    0.00       1/870400      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [41]
+                0.00    0.00       1/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00       1/308739      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*) [80]
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [78]
+-----------------------------------------------
+                0.00    0.00       1/1           Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+[61]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [61]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [59]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [29]
+[62]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+                0.00    0.00       1/16455779     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [10]
+                0.00    0.00       1/1435        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [54]
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00       1/19163787     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [12]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [66]
+-----------------------------------------------
+                0.00    0.00       1/2           Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.00       1/2           Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+[63]     0.0    0.00    0.00       2         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [63]
+                0.00    0.00       2/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/1           Tokenizador::generarMapaPropiedades() [36]
+[64]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [64]
+                0.00    0.00       1/39518408     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [9]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/2           Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.00       1/2           Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [35]
+[65]     0.0    0.00    0.00       2         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [65]
+                0.00    0.00       2/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [62]
+[66]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [66]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+                0.00    0.00       1/1           std::less<char const*>::operator()(char const*, char const*) const [90]
+-----------------------------------------------
+                0.00    0.00       1/1           Tokenizador::generarMapaPropiedades() [36]
+[67]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [67]
+                0.00    0.00       1/74397244     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [14]
+-----------------------------------------------
+                0.00    0.00  307300/614600      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [37]
+                0.00    0.00  307300/614600      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+[74]     0.0    0.00    0.00  614600         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() [74]
+-----------------------------------------------
+                0.00    0.00       1/612479      Tokenizador::generarMapaPropiedades() [36]
+                0.00    0.00       2/612479      main [1]
+                0.00    0.00     717/612479      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) [49]
+                0.00    0.00     717/612479      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [51]
+                0.00    0.00  305161/612479      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+                0.00    0.00  305881/612479      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [82]
+[75]     0.0    0.00    0.00  612479         std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.00  403333/403333      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+[76]     0.0    0.00    0.00  403333         std::char_traits<char>::compare(char const*, char const*, unsigned long) [76]
+-----------------------------------------------
+                0.00    0.00  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) [79]
+[77]     0.0    0.00    0.00  307300         std::__new_allocator<char>::allocate(unsigned long, void const*) [77]
+-----------------------------------------------
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       2/307300      void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+[78]     0.0    0.00    0.00  307300         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [78]
+-----------------------------------------------
+                0.00    0.00  307300/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [44]
+[79]     0.0    0.00    0.00  307300         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) [79]
+                0.00    0.00  307300/307300      std::__new_allocator<char>::allocate(unsigned long, void const*) [77]
+-----------------------------------------------
+                0.00    0.00       1/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [60]
+                0.00    0.00       2/307300      void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+                0.00    0.00    2138/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) [50]
+                0.00    0.00  305159/307300      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) [27]
+[80]     0.0    0.00    0.00  307300         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*) [80]
+-----------------------------------------------
+                0.00    0.00  305881/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [83]
+[81]     0.0    0.00    0.00  305881         std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&) [81]
+-----------------------------------------------
+                0.00    0.00  305881/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() [42]
+[82]     0.0    0.00    0.00  305881         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [82]
+                0.00    0.00  305881/612479      std::__new_allocator<char>::~__new_allocator() [75]
+-----------------------------------------------
+                0.00    0.00       3/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.00     717/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [55]
+                0.00    0.00  305161/305881      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+[83]     0.0    0.00    0.00  305881         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [83]
+                0.00    0.00  305881/305881      std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&) [81]
+-----------------------------------------------
+                0.00    0.00  305161/305161      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() [47]
+[84]     0.0    0.00    0.00  305161         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [84]
+-----------------------------------------------
+                0.00    0.00    3580/3580        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long) [48]
+[85]     0.0    0.00    0.00    3580         std::char_traits<char>::copy(char*, char const*, unsigned long) [85]
+-----------------------------------------------
+                0.00    0.00       3/720         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [19]
+                0.00    0.00     717/720         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [55]
+[86]     0.0    0.00    0.00     720         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [86]
+-----------------------------------------------
+                0.00    0.00     117/117         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [24]
+[87]     0.0    0.00    0.00     117         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_compare(unsigned long, unsigned long) [87]
+-----------------------------------------------
+                0.00    0.00       3/3           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+[88]     0.0    0.00    0.00       3         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::_Guard(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) [88]
+-----------------------------------------------
+                0.00    0.00       3/3           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [20]
+[89]     0.0    0.00    0.00       3         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::~_Guard() [89]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [66]
+[90]     0.0    0.00    0.00       1         std::less<char const*>::operator()(char const*, char const*) const [90]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2025 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+  [35] Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [11] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) const [52] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*, unsigned long)
+  [36] Tokenizador::generarMapaPropiedades() [85] std::char_traits<char>::copy(char*, char const*, unsigned long) [29] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*)
+  [34] Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [25] std::char_traits<char>::assign(char&, char const&) [59] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  [28] Tokenizador::~Tokenizador() [40] std::char_traits<char>::length(char const*) [80] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data(char*)
+  [23] Tokenizador::normalizar(unsigned char&) const [76] std::char_traits<char>::compare(char const*, char const*, unsigned long) [48] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy(char*, char const*, unsigned long)
+   [5] Tokenizador::TokenizarStream(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::ostream&) const [39] std::__new_allocator<char>::deallocate(char*, unsigned long) [27] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long)
+   [2] Tokenizador::TokenizarListaFicheros(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [77] std::__new_allocator<char>::allocate(unsigned long, void const*) [53] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+   [3] Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [75] std::__new_allocator<char>::~__new_allocator() [60] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+   [4] Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [22] std::__ptr_traits_ptr_to<char const*, char const, false>::pointer_to(char const&) [44] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)
+  [90] std::less<char const*>::operator()(char const*, char const*) const [81] std::__ptr_traits_ptr_to<char*, char, false>::pointer_to(char&) [16] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_length(unsigned long)
+  [66] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [37] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_destroy(unsigned long) [50] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+  [13] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_is_local() const [33] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose() [6] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+  [17] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() const [62] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [47] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string()
+  [58] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [87] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_compare(unsigned long, unsigned long) [19] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+  [54] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [78] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_capacity(unsigned long) [55] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&)
+  [18] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() const [79] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) [42] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+  [63] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [84] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [30] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*)
+   [9] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [86] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [61] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  [65] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [82] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [46] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long)
+  [56] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::c_str() const [20] void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [57] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char)
+  [38] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [83] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [31] std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::clear()
+  [41] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [12] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [51] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&)
+  [14] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data() const [21] void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [15] unsigned long const& std::min<unsigned long>(unsigned long const&, unsigned long const&)
+  [24] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::compare(unsigned long, unsigned long, char const*) const [74] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_get_allocator() [49] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+  [45] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check(unsigned long, char const*) const [64] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [88] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::_Guard(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)
+  [43] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_limit(unsigned long, unsigned long) const [32] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [89] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)::_Guard::~_Guard()
+  [10] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [67] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [7] _init
+   [8] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [26] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear()

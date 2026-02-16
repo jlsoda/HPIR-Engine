@@ -3,7 +3,7 @@
 
 g++ mediciones/memory.cpp -o medidor_memoria 2>/dev/null
 g++ -o medir_tiempo mediciones/tiempo.cpp
-g++ -g -Iinclude mediciones/main_minimal.cpp lib/tokenizador.cpp -o main
+g++ -pg -Iinclude mediciones/main_minimal.cpp lib/tokenizador.cpp -o main
 
 ./medir_tiempo ./main
 
@@ -14,3 +14,5 @@ echo "=== MEMORIA ==="
 
 
 rm main medidor_memoria medir_tiempo
+
+#gprof mi_programa gmon.out

@@ -12,31 +12,6 @@ using namespace std;
 #define unlikely(x)     __builtin_expect(!!(x), 0)
 
 // MÉTODOS PRIVADOS
-void Tokenizador::generarMapaPropiedades() {
-    // Rellena el mapa de propiedades haciendo OR con las propiedades que cumple.
-
-    std::memset(propiedades, 0, sizeof(propiedades)); // Poner todo a 0
-
-    for (int i = '0'; i <= '9'; ++i) propiedades[i] |= ES_DIGITO;
-
-    const string urlSafe = "_:/.?&-=#@";
-    for (unsigned char c : urlSafe) propiedades[c] |= ES_URL_SAFE;
-
-    for (unsigned char c : delimiters) {
-        propiedades[c] |= ES_DELIMITADOR;
-        if (c == '.') propiedades[c] |= (TRIGGER_ACRO | TRIGGER_NUM);
-        if (c == ',') propiedades[c] |= TRIGGER_NUM;
-        if (c == '@') propiedades[c] |= TRIGGER_EMAIL;
-        if (c == '-') propiedades[c] |= TRIGGER_MULTI;
-    }
-
-    propiedades['\n'] |= ES_DELIMITADOR;
-    propiedades['\r'] |= ES_DELIMITADOR;
-
-    if (casosEspeciales) {
-        propiedades[' '] |= ES_DELIMITADOR;
-    }
-}
 
 unsigned char Tokenizador::mapaConversion[256];
 
@@ -149,6 +124,7 @@ char Tokenizador::normalizar(unsigned char &c) const {
 Tokenizador::Tokenizador() {
     casosEspeciales = true;
     pasarAminuscSinAcentos = false;
+    buffer.reserve(16);
     const string def = ",;:.-/+*\\ '\"{}[]()<>?!&#=\t@"; 
     DelimitadoresPalabra(def);
 }
@@ -178,42 +154,59 @@ Tokenizador& Tokenizador::operator=(const Tokenizador& otro) {
 }
 
 // MÉTODOS PÚBLICOS
-
 void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
     // Establece los delimitadores sin repretidos
 
-    string filtrados;
-    filtrados.reserve(nuevoDelimiters.length());
-    bool yaVisto[256] = {false}; 
+    std::memset(propiedades, 0, sizeof(propiedades)); 
+
+    // SIEMPRE IGUALES
+    // 1. Básicos
+    for (int i = '0'; i <= '9'; ++i) propiedades[i] |= ES_DIGITO;
+    const string urlSafe = "_:/.?&-=#@";
+    for (unsigned char c : urlSafe) propiedades[c] |= ES_URL_SAFE;
+
+    // 2. Email safe: caracteres que, aun siendo delimitadores, se permiten dentro
+    propiedades['.'] |= ES_EMAIL_SAFE;
+    propiedades['-'] |= ES_EMAIL_SAFE;
+    propiedades['_'] |= ES_EMAIL_SAFE;
+
+    // 3. Triggers
+    propiedades['@'] |= TRIGGER_EMAIL;
+    propiedades['.'] |= (TRIGGER_ACRO | TRIGGER_NUM);
+    propiedades[','] |= TRIGGER_NUM;
+    propiedades['-'] |= TRIGGER_MULTI;
+
+    // 4. Otros
+    propiedades['\n'] |= ES_DELIMITADOR;
+    propiedades['\r'] |= ES_DELIMITADOR;
+
+    if (casosEspeciales) {
+        propiedades[' '] |= ES_DELIMITADOR;
+    }
+
+    // VARÍAN
+    this->delimiters.clear();
+    this->delimiters.reserve(nuevoDelimiters.length());
+
     for (unsigned char c : nuevoDelimiters) {
-        if (!yaVisto[c]) {
-            filtrados += (char)c;
-            yaVisto[c] = true;
+        if (!(propiedades[c] & ES_DELIMITADOR)) {
+            propiedades[c] |= ES_DELIMITADOR;
+            this->delimiters += (char)c;
         }
     }
-    this->delimiters = filtrados;
-    generarMapaPropiedades();
 }
 
 void Tokenizador::AnyadirDelimitadoresPalabra(const string& nuevoDelimiters) {
     // Añade nuevos delimitadores sin repetir
 
-    string temp;
-    temp.reserve(delimiters.length() + nuevoDelimiters.length());
-    temp.append(this->delimiters);
-    for (unsigned char c : nuevoDelimiters) {
-        if (!(propiedades[c] & ES_DELIMITADOR)) {
-            temp.push_back((char)c);
-        }
-    }
-    DelimitadoresPalabra(temp);
+    DelimitadoresPalabra(this->delimiters + nuevoDelimiters);
 }
 
 string Tokenizador::DelimitadoresPalabra() const { return delimiters; }
 void Tokenizador::CasosEspeciales(const bool& nuevoCasosEspeciales) {
     if (casosEspeciales != nuevoCasosEspeciales) {
         casosEspeciales = nuevoCasosEspeciales;
-        generarMapaPropiedades();
+        DelimitadoresPalabra(this->delimiters);
     }
 }
 bool Tokenizador::CasosEspeciales() { return casosEspeciales; }
@@ -221,11 +214,9 @@ void Tokenizador::PasarAminuscSinAcentos(const bool& nuevoPasarAminuscSinAcentos
 bool Tokenizador::PasarAminuscSinAcentos() { return pasarAminuscSinAcentos; }
 
 // TOKENIZAR
-
 void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
     tokens.clear();
-    string buffer;
-    buffer.reserve(16); 
+    buffer.clear();
 
     int len = str.length();
     int i = 0;
@@ -241,7 +232,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
         // No es delimitador -> guardar y siguiente
         if (likely(!esDelim)) {
             //buffer.push_back(mapaRapido[c]);
-            buffer.push_back(!pasarAminuscSinAcentos? normalizar(c): c);
+            buffer.push_back(pasarAminuscSinAcentos? normalizar(c): c);
             i++;
             continue;
         }
@@ -264,9 +255,9 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
             // Comprobar si el buffer empieza como una URL: http, https o ftp
             size_t blen = buffer.length();
             bool esPrefijoUrl = false;
-            if (blen >= 4 && buffer.compare(blen-4, 4, "http") == 0) esPrefijoUrl = true;
-            else if (blen >= 5 && buffer.compare(blen-5, 5, "https") == 0) esPrefijoUrl = true;
-            else if (blen >= 3 && buffer.compare(blen-3, 3, "ftp") == 0) esPrefijoUrl = true;
+            if (blen >= 4 && std::memcmp(buffer.data() + blen - 4, "http", 4) == 0) esPrefijoUrl = true;
+            else if (blen >= 5 && std::memcmp(buffer.data() + blen-5, "https", 5) == 0) esPrefijoUrl = true;
+            else if (blen >= 3 && std::memcmp(buffer.data() + blen-3, "ftp", 3) == 0) esPrefijoUrl = true;
 
             if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
                 if (i + 1 < len) {
@@ -331,60 +322,77 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
 
         // E-MAIL
         if (!consumido && (mask & TRIGGER_EMAIL)) { 
-            if (!buffer.empty() && buffer.find('@') == string::npos && i + 1 < len) {
+             // Usamos mask directamente. Si es delimitador, intentamos puentearlo.
+            bool esSeparador = (mask & ES_DELIMITADOR);
+
+            // Solo procesamos si NO es un separador explícito
+            // Nota: Aquí validamos también que no haya cosas raras como '/' en el buffer usando isalnum o la nueva máscara
+            if (!esSeparador && !buffer.empty() && buffer.find('@') == string::npos && i + 1 < len) {
                 
-                // Comprobar prefijo sin delimitadores
+                // Comprobar prefijo limpio... (igual que antes)
                 bool prefijoLimpio = true;
                 for (char bChar : buffer) {
                     if (propiedades[(unsigned char)bChar] & ES_DELIMITADOR) {
-                        prefijoLimpio = false;
-                        break;
+                        prefijoLimpio = false; break;
                     }
                 }
 
                 if (prefijoLimpio) {
                     bool esEmailValido = true;
-                    
-                    // Comprobar que no haya un delimitador en el siguiennte al @
                     unsigned char checkNext = (unsigned char)str[i+1];
-                    bool nextIsDelimIni = (propiedades[checkNext] & ES_DELIMITADOR);
-                    nextIsDelimIni = true;
-                    if (nextIsDelimIni) esEmailValido = false;
+                    
+                    // Si el siguiente es delimitador, fallo inmediato
+                    if (propiedades[checkNext] & ES_DELIMITADOR) esEmailValido = false;
 
-                    // Revisar lo que viene para ver si es un email(como 2º @)
+                    // Validar DOMINIO
                     if (esEmailValido) {
                         int k = i + 1;
                         while (k < len) {
                             unsigned char look = (unsigned char)str[k];
-                            if (look == '@') { esEmailValido = false; break; } 
+                            unsigned char mLook = propiedades[look]; // Usamos la máscara local
                             
-                            if (propiedades[look] & ES_DELIMITADOR) {
-                                bool esExcep = (look == '.' || look == '-' || look == '_');
-                                if (!esExcep) break;
+                            if (look == '@') { esEmailValido = false; break; }
+
+                            // LÓGICA OPTIMIZADA AQUÍ
+                            if (mLook & ES_DELIMITADOR) {
+                                // Si es delimitador, SOLO permitimos si tiene el bit ES_EMAIL_SAFE
+                                if (!(mLook & ES_EMAIL_SAFE)) break; // Corta el email
+
+                                // Si es safe, verificar que no sea el final (check lookahead)
+                                if (k + 1 >= len) { esEmailValido = false; break; }
+                                unsigned char nextC = (unsigned char)str[k+1];
+                                
+                                // El siguiente NO puede ser delimitador (salvo que sea otra excepción segura)
+                                if ((propiedades[nextC] & ES_DELIMITADOR) && !(propiedades[nextC] & ES_EMAIL_SAFE)) {
+                                     esEmailValido = false; break;
+                                }
+                            } else {
+                                // Validación estricta para evitar casos como "aaa@10/12/85"
+                                // Si no es delimitador ni alfanumérico (ej: '/'), cortamos.
+                                if (!isalnum(look)) { esEmailValido = false; break; }
                             }
                             k++;
                         }
                     }
 
-                    // Ahora sí a consumir
+                    // Consumir
                     if (esEmailValido) {
                         buffer.push_back(c);
                         i++;
                         while(i < len) {
                             unsigned char nC = (unsigned char)str[i];
-                            
-                            bool esDelimLocal = (propiedades[nC] & ES_DELIMITADOR);
+                            unsigned char mNc = propiedades[nC];
 
-                            if (esDelimLocal) {
-                                bool esExcep = (nC == '.' || nC == '-' || nC == '_');
-                                if (!esExcep) break; 
+                            // LÓGICA OPTIMIZADA AQUÍ TAMBIÉN
+                            if (mNc & ES_DELIMITADOR) {
+                                // Si no es seguro, paramos
+                                if (!(mNc & ES_EMAIL_SAFE)) break;
                                 
-                                // La excepción debe estar RODEADA
+                                // Si es seguro, miramos adelante
                                 if (i + 1 >= len) break;
                                 unsigned char nextC2 = (unsigned char)str[i+1];
-                                bool nextIsDelim2 = (propiedades[nextC2] & ES_DELIMITADOR);
-                                
-                                if (nextIsDelim2) break; 
+                                // Si el siguiente es delim prohibido, paramos
+                                if ((propiedades[nextC2] & ES_DELIMITADOR) && !(propiedades[nextC2] & ES_EMAIL_SAFE)) break;
                             }
                             buffer.push_back(nC);
                             i++;
@@ -486,12 +494,10 @@ bool Tokenizador::Tokenizar(const string& i) const {
     return Tokenizar(i, f);
 }
 
-void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
-    string buffer;
-    buffer.reserve(16);
-    
+void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {    
     int len = str.length();
     int i = 0;
+    buffer.clear();
 
     while (i < len) {
         unsigned char c = (unsigned char)str[i];
@@ -499,12 +505,11 @@ void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
         bool esDelim = (mask & ES_DELIMITADOR);
 
         if (likely(!esDelim)) {
-            buffer.push_back(!pasarAminuscSinAcentos? normalizar(c): c);
+            buffer.push_back(pasarAminuscSinAcentos? mapaConversion[c]: c);
             i++;
             continue;
         }
 
-        // ... TODA tu lógica de casos especiales ...
         bool consumido = false;
 
         // URL
@@ -512,9 +517,13 @@ void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
             // Comprobar si el buffer empieza como una URL: http, https o ftp
             size_t blen = buffer.length();
             bool esPrefijoUrl = false;
-            if (blen >= 4 && buffer.compare(blen-4, 4, "http") == 0) esPrefijoUrl = true;
-            else if (blen >= 5 && buffer.compare(blen-5, 5, "https") == 0) esPrefijoUrl = true;
-            else if (blen >= 3 && buffer.compare(blen-3, 3, "ftp") == 0) esPrefijoUrl = true;
+            if (blen >= 4 && std::memcmp(buffer.data() + blen - 4, "http", 4) == 0) {
+                esPrefijoUrl = true;
+            } else if (blen >= 5 && std::memcmp(buffer.data() + blen - 5, "https", 5) == 0) {
+                esPrefijoUrl = true;
+            } else if (blen >= 3 && std::memcmp(buffer.data() + blen - 3, "ftp", 3) == 0) {
+                esPrefijoUrl = true;
+            }
 
             if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
                 if (i + 1 < len) {
@@ -596,7 +605,7 @@ void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
                     // Comprobar que no haya un delimitador en el siguiennte al @
                     unsigned char checkNext = (unsigned char)str[i+1];
                     bool nextIsDelimIni = (propiedades[checkNext] & ES_DELIMITADOR);
-                    nextIsDelimIni = true;
+                    //nextIsDelimIni = true;
                     if (nextIsDelimIni) esEmailValido = false;
 
                     // Revisar lo que viene para ver si es un email(como 2º @)

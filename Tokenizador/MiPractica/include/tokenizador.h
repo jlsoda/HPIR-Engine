@@ -38,22 +38,24 @@ private:
     bool casosEspeciales;
     bool pasarAminuscSinAcentos;
 
+    mutable std::string buffer;
+
     // Bitmasks
     unsigned char propiedades[256]; 
 
-    static const unsigned char ES_DELIMITADOR = 0x01; 
-    static const unsigned char ES_DIGITO      = 0x02; 
-    static const unsigned char ES_URL_SAFE    = 0x04; 
-    static const unsigned char TRIGGER_NUM    = 0x08; 
-    static const unsigned char TRIGGER_EMAIL  = 0x10; 
-    static const unsigned char TRIGGER_ACRO   = 0x20; 
-    static const unsigned char TRIGGER_MULTI  = 0x40; 
+    static const unsigned char ES_DELIMITADOR = 0x01;
+    static const unsigned char ES_DIGITO      = 0x02;
+    static const unsigned char ES_URL_SAFE    = 0x04;
+    static const unsigned char TRIGGER_NUM    = 0x08;
+    static const unsigned char TRIGGER_EMAIL  = 0x10;
+    static const unsigned char TRIGGER_ACRO   = 0x20;
+    static const unsigned char TRIGGER_MULTI  = 0x40;
+    static const unsigned char ES_EMAIL_SAFE  = 0x80;
 
-    void generarMapaPropiedades(); 
     char normalizar(unsigned char &c) const; 
 
-    static unsigned char mapaConversion[256]; // La tabla mágica
-    void regenerarMapaConversion();    // Se llama desde el constructor y los setters
+    static unsigned char mapaConversion[256];
+    void regenerarMapaConversion();
     void TokenizarStream(const std::string& str, std::ostream& salida) const;
 };
 
