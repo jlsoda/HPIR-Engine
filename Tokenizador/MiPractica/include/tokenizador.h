@@ -6,6 +6,7 @@
 #include <string>
 #include <list>
 #include <vector>
+#include <string_view>
 
 class Tokenizador {
     friend std::ostream& operator<<(std::ostream&, const Tokenizador&);    
@@ -56,7 +57,7 @@ private:
 
     static unsigned char mapaConversion[256];
     void regenerarMapaConversion();
-    void TokenizarStream(const std::string& str, std::ostream& salida) const;
+    void TokenizarStream(std::string_view str, std::ostream& salida) const;
 };
 
 #endif // TOKENIZADOR_H

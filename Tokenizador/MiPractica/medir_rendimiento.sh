@@ -15,4 +15,4 @@ echo "=== MEMORIA ==="
 
 rm main medidor_memoria medir_tiempo
 
-#gprof mi_programa gmon.out
+# gprof -b main gmon.out | head -50

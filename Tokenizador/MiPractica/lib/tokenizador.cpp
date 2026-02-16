@@ -494,7 +494,7 @@ bool Tokenizador::Tokenizar(const string& i) const {
     return Tokenizar(i, f);
 }
 
-void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {    
+void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {    
     int len = str.length();
     int i = 0;
     buffer.clear();
@@ -516,14 +516,9 @@ void Tokenizador::TokenizarStream(const string& str, ostream& salida) const {
         if ((mask & ES_URL_SAFE)) {
             // Comprobar si el buffer empieza como una URL: http, https o ftp
             size_t blen = buffer.length();
-            bool esPrefijoUrl = false;
-            if (blen >= 4 && std::memcmp(buffer.data() + blen - 4, "http", 4) == 0) {
-                esPrefijoUrl = true;
-            } else if (blen >= 5 && std::memcmp(buffer.data() + blen - 5, "https", 5) == 0) {
-                esPrefijoUrl = true;
-            } else if (blen >= 3 && std::memcmp(buffer.data() + blen - 3, "ftp", 3) == 0) {
-                esPrefijoUrl = true;
-            }
+            bool esPrefijoUrl = (blen >= 5 && std::memcmp(buffer.data() + blen - 5, "https", 5) == 0) ||
+               (blen >= 4 && std::memcmp(buffer.data() + blen - 4, "http", 4) == 0) ||
+               (blen >= 3 && std::memcmp(buffer.data() + blen - 3, "ftp", 3) == 0);
 
             if (esPrefijoUrl) { // Entonces se "come" todos los caracteres URL_SAFE siguientes hasta encontrar uno prohibido (espacio, salto de línea)
                 if (i + 1 < len) {
