@@ -53,10 +53,8 @@ private:
     static const unsigned char TRIGGER_MULTI  = 0x40;
     static const unsigned char ES_EMAIL_SAFE  = 0x80;
 
-    char normalizar(unsigned char &c) const; 
-
     static unsigned char mapaConversion[256];
-    void regenerarMapaConversion();
+    void generarMapaConversion();
     void TokenizarStream(std::string_view str, std::ostream& salida) const;
 };
 
