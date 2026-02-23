@@ -53,8 +53,90 @@ private:
     static const unsigned char TRIGGER_MULTI  = 0x40;
     static const unsigned char ES_EMAIL_SAFE  = 0x80;
 
-    static unsigned char mapaConversion[256];
-    void generarMapaConversion();
+
+
+    static constexpr std::array<unsigned char, 256> mapaConversion = generarMapaConversion();    // Mapa de conversión
+    static constexpr std::array<unsigned char, 256> generarMapaConversion() {
+        std::array<unsigned char, 256> mapa = {};
+        // Dígitos
+        for (int i = 0; i < 256; ++i)
+            mapa[i] = (unsigned char)i;
+
+        // Letras sin acento
+        for (int i = 'A'; i <= 'Z'; ++i)
+            mapa[i] = i + 32;
+        
+        // A
+        mapa[192] = 'a'; // À
+        mapa[193] = 'a'; // Á
+        mapa[194] = 'a'; // Â
+        mapa[195] = 'a'; // Ã
+        mapa[196] = 'a'; // Ä
+        mapa[197] = 'a'; // Å
+        mapa[224] = 'a'; // à
+        mapa[225] = 'a'; // á
+        mapa[226] = 'a'; // â
+        mapa[227] = 'a'; // ã
+        mapa[228] = 'a'; // ä
+        mapa[229] = 'a'; // å
+
+        // E
+        mapa[200] = 'e'; // È
+        mapa[201] = 'e'; // É
+        mapa[202] = 'e'; // Ê
+        mapa[203] = 'e'; // Ë
+        mapa[232] = 'e'; // è
+        mapa[233] = 'e'; // é
+        mapa[234] = 'e'; // ê
+        mapa[235] = 'e'; // ë
+
+        // I
+        mapa[204] = 'i'; // Ì
+        mapa[205] = 'i'; // Í
+        mapa[206] = 'i'; // Î
+        mapa[207] = 'i'; // Ï
+        mapa[236] = 'i'; // ì
+        mapa[237] = 'i'; // í
+        mapa[238] = 'i'; // î
+        mapa[239] = 'i'; // ï
+
+        // O
+        mapa[210] = 'o'; // Ò
+        mapa[211] = 'o'; // Ó
+        mapa[212] = 'o'; // Ô
+        mapa[213] = 'o'; // Õ
+        mapa[214] = 'o'; // Ö
+        // 215 es el signo de multiplicación (×)
+        mapa[216] = 'o'; // Ø
+        mapa[242] = 'o'; // ò
+        mapa[243] = 'o'; // ó
+        mapa[244] = 'o'; // ô
+        mapa[245] = 'o'; // õ
+        mapa[246] = 'o'; // ö
+        // 247 es división (÷)
+        mapa[248] = 'o'; // ø
+
+        // U
+        mapa[217] = 'u'; // Ù
+        mapa[218] = 'u'; // Ú
+        mapa[219] = 'u'; // Û
+        mapa[220] = 'u'; // Ü
+        mapa[249] = 'u'; // ù
+        mapa[250] = 'u'; // ú
+        mapa[251] = 'u'; // û
+        mapa[252] = 'u'; // ü
+
+        // Y
+        mapa[221] = 'y'; // Ý
+        mapa[253] = 'y'; // ý
+        mapa[255] = 'y'; // ÿ
+
+        // Ñ y Ç
+        mapa[209] = 241; // Ñ -> ñ (241)
+        mapa[199] = 231; // Ç -> ç (231)
+
+        return mapa;
+    }
     void TokenizarStream(std::string_view str, std::ostream& salida) const;
 };
 

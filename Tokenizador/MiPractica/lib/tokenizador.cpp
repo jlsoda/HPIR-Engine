@@ -11,90 +11,6 @@ using namespace std;
 #define likely(x)       __builtin_expect(!!(x), 1)
 #define unlikely(x)     __builtin_expect(!!(x), 0)
 
-// MÉTODOS PRIVADOS
-
-unsigned char Tokenizador::mapaConversion[256];
-
-void Tokenizador::generarMapaConversion() {
-
-    // Dígitos
-    for (int i = 0; i < 256; ++i)
-        mapaConversion[i] = (unsigned char)i;
-
-    // Letras sin acento
-    for (int i = 'A'; i <= 'Z'; ++i)
-        mapaConversion[i] = i + 32;
-    
-    // A
-    mapaConversion[192] = 'a'; // À
-    mapaConversion[193] = 'a'; // Á
-    mapaConversion[194] = 'a'; // Â
-    mapaConversion[195] = 'a'; // Ã
-    mapaConversion[196] = 'a'; // Ä
-    mapaConversion[197] = 'a'; // Å
-    mapaConversion[224] = 'a'; // à
-    mapaConversion[225] = 'a'; // á
-    mapaConversion[226] = 'a'; // â
-    mapaConversion[227] = 'a'; // ã
-    mapaConversion[228] = 'a'; // ä
-    mapaConversion[229] = 'a'; // å
-
-    // E
-    mapaConversion[200] = 'e'; // È
-    mapaConversion[201] = 'e'; // É
-    mapaConversion[202] = 'e'; // Ê
-    mapaConversion[203] = 'e'; // Ë
-    mapaConversion[232] = 'e'; // è
-    mapaConversion[233] = 'e'; // é
-    mapaConversion[234] = 'e'; // ê
-    mapaConversion[235] = 'e'; // ë
-
-    // I
-    mapaConversion[204] = 'i'; // Ì
-    mapaConversion[205] = 'i'; // Í
-    mapaConversion[206] = 'i'; // Î
-    mapaConversion[207] = 'i'; // Ï
-    mapaConversion[236] = 'i'; // ì
-    mapaConversion[237] = 'i'; // í
-    mapaConversion[238] = 'i'; // î
-    mapaConversion[239] = 'i'; // ï
-
-    // O
-    mapaConversion[210] = 'o'; // Ò
-    mapaConversion[211] = 'o'; // Ó
-    mapaConversion[212] = 'o'; // Ô
-    mapaConversion[213] = 'o'; // Õ
-    mapaConversion[214] = 'o'; // Ö
-    // 215 es el signo de multiplicación (×)
-    mapaConversion[216] = 'o'; // Ø
-    mapaConversion[242] = 'o'; // ò
-    mapaConversion[243] = 'o'; // ó
-    mapaConversion[244] = 'o'; // ô
-    mapaConversion[245] = 'o'; // õ
-    mapaConversion[246] = 'o'; // ö
-    // 247 es división (÷)
-    mapaConversion[248] = 'o'; // ø
-
-    // U
-    mapaConversion[217] = 'u'; // Ù
-    mapaConversion[218] = 'u'; // Ú
-    mapaConversion[219] = 'u'; // Û
-    mapaConversion[220] = 'u'; // Ü
-    mapaConversion[249] = 'u'; // ù
-    mapaConversion[250] = 'u'; // ú
-    mapaConversion[251] = 'u'; // û
-    mapaConversion[252] = 'u'; // ü
-
-    // Y
-    mapaConversion[221] = 'y'; // Ý
-    mapaConversion[253] = 'y'; // ý
-    mapaConversion[255] = 'y'; // ÿ
-
-    // Ñ y Ç
-    mapaConversion[209] = 241; // Ñ -> ñ (241)
-    mapaConversion[199] = 231; // Ç -> ç (231)
-}
-
 // CONSTRUCTORES y OPERADORES
 
 Tokenizador::Tokenizador() {
@@ -261,8 +177,8 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
         if (!consumido && (mask & TRIGGER_NUM)) {
             // Mira si está rodeado de dígitos (atrás en el buffer y adelante
             bool inicioNumero = buffer.empty(); 
-            bool anteriorEsDigito = (!buffer.empty() && std::isdigit(buffer.back()));
-            bool siguienteEsDigito = (i + 1 < len && std::isdigit((unsigned char)str[i+1]));
+            bool anteriorEsDigito = (!buffer.empty() && (propiedades[buffer.back()] & ES_DIGITO));
+            bool siguienteEsDigito = (i + 1 < len && (propiedades[(unsigned char)str[i+1]] & ES_DIGITO));
 
             if ((anteriorEsDigito && siguienteEsDigito) || (inicioNumero && siguienteEsDigito)) {
                 
@@ -273,7 +189,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                     
                     bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
                     if (esDelimN && look != '.' && look != ',') break;
-                    if (!std::isdigit(look) && look != '.' && look != ',') {
+                    if (!(propiedades[look] & ES_DIGITO) && look != '.' && look != ',') {
                         esNumeroValido = false;
                         break;
                     }
@@ -284,7 +200,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
                     if (inicioNumero) buffer.push_back('0');
                     buffer.push_back(c);
                     i++;
-                    while (i < len && std::isdigit((unsigned char)str[i])) {
+                    while (i < len && (propiedades[(unsigned char)str[i]] & ES_DIGITO)) {
                          buffer.push_back(str[i]);
                          i++;
                     }
@@ -519,18 +435,18 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
         if (!consumido && (mask & TRIGGER_NUM)) {
             // Mira si está rodeado de dígitos (atrás en el buffer y adelante)
             bool inicioNumero = buffer.empty(); 
-            bool anteriorEsDigito = (!buffer.empty() && std::isdigit(buffer.back()));
-            bool siguienteEsDigito = (i + 1 < len && std::isdigit((unsigned char)str[i+1]));
+            bool anteriorEsDigito = (!buffer.empty() && (propiedades[buffer.back()] & ES_DIGITO));
+            bool siguienteEsDigito = (i + 1 < len && (propiedades[(unsigned char)str[i+1]] & ES_DIGITO));
 
             if ((anteriorEsDigito && siguienteEsDigito) || (inicioNumero && siguienteEsDigito)) {
                 
                 bool esNumeroValido = true;
-                int k = i + 1;
+                int k = i + 2;
                 while (k < len) {
                     unsigned char look = (unsigned char)str[k];
                     bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
                     if (esDelimN && look != '.' && look != ',') break;
-                    if (!std::isdigit(look) && look != '.' && look != ',') {
+                    if (!(propiedades[look] & ES_DIGITO) && look != '.' && look != ',') {
                         esNumeroValido = false;
                         break;
                     }
@@ -539,12 +455,8 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
 
                 if (esNumeroValido) {
                     if (inicioNumero) buffer.push_back('0');
-                    buffer.push_back(c);
-                    i++;
-                    while (i < len && std::isdigit((unsigned char)str[i])) {
-                         buffer.push_back(str[i]);
-                         i++;
-                    }
+                    buffer.append(str, i, k - i);
+                    i = k-1;
                     consumido = true;
                 }
             }
@@ -568,7 +480,7 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
                 if (prefijoLimpio) {
                     bool esEmailValido = true;
 
-                    // 2º @
+                    // lookahead
                     if (esEmailValido) {
                         int k = i + 1;
                         unsigned char look;
@@ -578,33 +490,23 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
                             lookM = propiedades[look];
                             if (look == '@') { esEmailValido = false; break; } 
                             
-                            if ((lookM & ES_DELIMITADOR) && !(lookM & ES_EMAIL_SAFE)) break;
+                            if (lookM & ES_DELIMITADOR) {
+                                if (!(lookM & ES_EMAIL_SAFE)) break;
+
+                                // debe estar rodeado
+                                if (k+1 >= len) break; // terminamos
+                                unsigned char nnC = (unsigned char)str[k+1];
+                                bool nnM = propiedades[nnC];
+                                if (nnM & ES_DELIMITADOR) break; // no puede estar rodeado de delimitadores
+                            }
                             k++;
                         }
                     }
 
                     // consumir
                     if (esEmailValido) {
-                        int inicio = i;
-                        i++;
-                        unsigned char nC;
-                        unsigned char ncM;
-                        while(i < len) {
-                            nC = (unsigned char)str[i];
-                            ncM = propiedades[nC];
-
-                            if (ncM & ES_DELIMITADOR) {
-                                if (!(ncM & ES_EMAIL_SAFE)) break; 
-                                
-                                // debe estar rodeada
-                                if (i + 1 >= len) break;
-                                unsigned char nnC = (unsigned char)str[i+1];
-                                bool nnM = propiedades[nnC];
-                                if (nnM & ES_DELIMITADOR) break; 
-                            }
-                            i++;
-                        }
-                        buffer.append(str, inicio, i - inicio);
+                        buffer.append(str, i, k - i);
+                        i = k-1;
                         consumido = true;
                     }
                 }
@@ -685,20 +587,34 @@ bool Tokenizador::TokenizarDirectorio(const string& dirAIndexar) const {
         cerr << "ERROR: No existe el directorio: " << dirAIndexar << endl;
         return false;
     }
+
+    string rutaCompleta = dirAIndexar + "/";
+    size_t longitudBase = rutaCompleta.length(); // Guardamos dónde termina la barra '/'
+    
     struct dirent* entry;
     bool todoOk = true;
+    
     while ((entry = readdir(dir)) != NULL) {
-        string nombre = entry->d_name;
-        if (nombre == "." || nombre == "..") continue;
-        string rutaCompleta = dirAIndexar + "/" + nombre;
+        // Obtenemos el nombre directamente del puntero char de C para evitar crear un std::string
+        const char* nombre = entry->d_name; 
+        
+        // Comparamos usando la función de C (strcmp) que es rapidísima
+        if (strcmp(nombre, ".") == 0 || strcmp(nombre, "..") == 0) continue;
+        
+        // 2. Aquí está la magia: 
+        rutaCompleta.resize(longitudBase); // Cortamos el string hasta la barra '/' (borrando el archivo anterior)
+        rutaCompleta.append(nombre); // Añadimos el nuevo nombre (reutilizando la memoria que el string ya tiene reservada)
+        
         struct stat info;
         if (stat(rutaCompleta.c_str(), &info) != 0) continue;
+        
         if (S_ISDIR(info.st_mode)) {
             if (!TokenizarDirectorio(rutaCompleta)) todoOk = false;
         } else {
             if (!Tokenizar(rutaCompleta)) todoOk = false;
         }
     }
+
     closedir(dir);
     return todoOk;
 }
