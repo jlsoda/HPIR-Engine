@@ -110,7 +110,6 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
     int len = str.length();
     int i = 0;
 
-    const unsigned char* mapaRapido = mapaConversion;
 
     while (i < len) {
         unsigned char c = (unsigned char)str[i];
@@ -120,8 +119,7 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
 
         // No es delimitador -> guardar y siguiente
         if (likely(!esDelim)) {
-            //buffer.push_back(mapaRapido[c]);
-            buffer.push_back(pasarAminuscSinAcentos? mapaConversion[c]: c);
+            buffer.push_back(pasarAminuscSinAcentos? tokDetail::mapaConversion[c]: c);
             i++;
             continue;
         }
@@ -347,15 +345,16 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
         cerr << "ERROR: No existe el archivo: " << NomFichEntr << endl;
         return false;
     }
-    ofstream f(NomFichSal.c_str());
-    if (!f) {
-        cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
-        return false;
-    }
+    ofstream f;
     
     // Buffer
     char bufferSalida[8192];
     f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
+    f.open(NomFichSal.c_str());
+    if (!f) {
+        cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
+        return false;
+    }
     
     // Entrada
     /*
@@ -366,7 +365,7 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
         }
     }
     */
-    char lineaEntrada[512];
+    char lineaEntrada[256];
     while (i.getline(lineaEntrada, sizeof(lineaEntrada))) {
         size_t leidos = i.gcount(); 
         
@@ -394,7 +393,7 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
         mask = propiedades[c];
 
         if (likely(!(mask & ES_DELIMITADOR))) {
-            buffer.push_back(pasarAminuscSinAcentos? mapaConversion[c]: c);
+            buffer.push_back(pasarAminuscSinAcentos? tokDetail::mapaConversion[c]: c);
             i++;
             continue;
         }
@@ -456,7 +455,7 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
                 if (esNumeroValido) {
                     if (inicioNumero) buffer.push_back('0');
                     buffer.append(str, i, k - i);
-                    i = k-1;
+                    i = k;
                     consumido = true;
                 }
             }
@@ -479,10 +478,10 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
 
                 if (prefijoLimpio) {
                     bool esEmailValido = true;
+                    int k = i + 1;
 
                     // lookahead
                     if (esEmailValido) {
-                        int k = i + 1;
                         unsigned char look;
                         unsigned char lookM;
                         while (k < len) {
@@ -506,7 +505,7 @@ void Tokenizador::TokenizarStream(string_view str, ostream& salida) const {
                     // consumir
                     if (esEmailValido) {
                         buffer.append(str, i, k - i);
-                        i = k-1;
+                        i = k;
                         consumido = true;
                     }
                 }
