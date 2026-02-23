@@ -420,12 +420,12 @@ void Tokenizador::Tokenizar(const string& str, list<string>& tokens) const {
 // MÉTODOS DE FICHEROS
 
 bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
+    // Comprobaciones
     struct stat info;
     if (stat(NomFichEntr.c_str(), &info) == 0 && S_ISDIR(info.st_mode)) {
         cerr << "ERROR: El archivo de entrada es un directorio: " << NomFichEntr << endl;
         return false;
     }
-
     ifstream i(NomFichEntr.c_str());
     if (!i) {
         cerr << "ERROR: No existe el archivo: " << NomFichEntr << endl;
@@ -437,27 +437,25 @@ bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal)
         return false;
     }
     
-    /*
-    string cadena;
-    list<string> tokens;
-    while (getline(i, cadena)) {
-        if (cadena.length() != 0) {
-            Tokenizar(cadena, tokens);
-            for (const string& t : tokens) {
-                f << t << '\n'; // MEJORA endl -> '\n'
-            }
-        }
-    }
-    */
-
-    char bufferSalida[8192];  // En el stack, no en heap
+    // Buffer
+    char bufferSalida[8192];
     f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
     
+    // Entrada
+    /*
     string cadena;
     while (getline(i, cadena)) {
         if (!cadena.empty()) {
-            TokenizarStream(cadena, f);  // ← Sin lista intermedia
+            TokenizarStream(cadena, f);
         }
+    }
+    */
+    char lineaEntrada[512];
+    while (i.getline(lineaEntrada, sizeof(lineaEntrada))) {
+        size_t leidos = i.gcount(); 
+        
+        if (leidos > 0)
+            TokenizarStream(std::string_view(lineaEntrada), f);  
     }
     return true;
 }
