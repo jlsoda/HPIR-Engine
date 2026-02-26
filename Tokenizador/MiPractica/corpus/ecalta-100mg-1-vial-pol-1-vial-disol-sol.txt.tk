@@ -130,7 +130,7 @@ ph
 de
 4,0
 a
-6,0.
+6,0
 4
 datos
 clinicos
@@ -338,7 +338,7 @@ incluyen
 en
 la
 seccion
-6.6.
+6.6
 se
 recomienda
 administrar
@@ -1644,7 +1644,7 @@ incluidas
 en
 la
 seccion
-4.8.
+4.8
 durante
 los
 ensayos
@@ -2557,7 +2557,7 @@ variable
 60
 2%
 15,42
-3,9,
+3,9
 27,0
 solo
 candidemia
@@ -4106,7 +4106,7 @@ incluyen
 en
 la
 seccion
-6.6.
+6.6
 6.3
 periodo
 de
@@ -4234,7 +4234,7 @@ medicamento
 reconstituido
 ver
 seccion
-6.3.
+6.3
 6.5
 naturaleza
 y
@@ -4956,7 +4956,7 @@ incluida
 en
 el
 modulo
-1.8.1.
+1.8.1
 de
 la
 solicitud
@@ -5037,7 +5037,7 @@ presentada
 en
 el
 modulo
-1.8.2.
+1.8.2
 de
 la
 solicitud

@@ -12,10 +12,10 @@ del
 medicamento
 ficha
 tecnica
-1.1.
+1.1
 nombre
 harpax
-1.2.
+1.2
 composicion
 cualitativa
 y
@@ -52,13 +52,13 @@ extracto
 1
 300
 mg
-1.3.
+1.3
 forma
 farmaceutica
 comprimidos
 1.4.datos
 clinicos
-1.4.1.
+1.4.1
 indicaciones
 terapeuticas
 tratamiento
@@ -71,7 +71,7 @@ leves
 de
 las
 articulaciones
-1.4.2.
+1.4.2
 posologia
 y
 forma
@@ -92,7 +92,7 @@ comprimido
 veces
 al
 dia
-1.4.3.
+1.4.3
 contraindicaciones
 no
 administrar
@@ -122,7 +122,7 @@ pacientes
 con
 ulcera
 gastroduodenal
-1.4.4.
+1.4.4
 advertencias
 y
 precauciones
@@ -164,7 +164,7 @@ se
 recomienda
 su
 administracion
-1.4.5.
+1.4.5
 interacciones
 con
 con
@@ -181,7 +181,7 @@ conocen
 hasta
 la
 fecha
-1.4.6.
+1.4.6
 embarazo
 y
 lactancia
@@ -277,7 +277,7 @@ los
 sistemas
 de
 farmacovigilancia
-1.4.9.
+1.4.9
 sobredosificacion
 no
 se
@@ -372,7 +372,7 @@ para
 el
 aparato
 locomotor
-1.5.2.
+1.5.2
 propiedades
 farmacocineticas
 no
@@ -381,7 +381,7 @@ dispone
 de
 datos
 farmacocineticos
-1.5.3.
+1.5.3
 datos
 preclinicos
 sobre
@@ -484,10 +484,10 @@ toxicidad
 perinatal
 y
 embriofetal
-1.6.
+1.6
 datos
 farmaceuticos
-1.6.1.
+1.6.1
 relacion
 de
 excipientes
@@ -504,7 +504,7 @@ maltodextrina
 dioxido
 de
 silicio
-1.6.2.
+1.6.2
 incompatibilidades
 no
 se
@@ -516,13 +516,13 @@ componentes
 de
 este
 producto
-1.6.3.
+1.6.3
 periodo
 de
 validez
 dos
 años
-1.6.4.
+1.6.4
 precauciones
 especiales
 de
@@ -541,7 +541,7 @@ a
 25
 º
 c
-1.6.5.
+1.6.5
 naturaleza
 y
 contenido
@@ -563,7 +563,7 @@ con
 y
 50
 comprimidos
-1.6.6.
+1.6.6
 instrucciones
 de
 uso
@@ -585,7 +585,7 @@ listos
 para
 su
 ingestion
-1.6.7.
+1.6.7
 nombre
 o
 razon
@@ -614,7 +614,7 @@ palau-solita
 i
 plegamans
 barcelona
-1.7.
+1.7
 fecha
 de
 aprobacion

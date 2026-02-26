@@ -58,7 +58,7 @@ de
 excipientes
 ver
 seccion
-6.1.
+6.1
 3
 forma
 farmaceutica
@@ -2380,12 +2380,12 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 raras
 1
-10.000,
+10.000
 1
 1.000
 muy
@@ -3168,7 +3168,7 @@ pacientes
 en
 tratamiento
 con
-1.000,
+1.000
 2.000
 o
 3.000
@@ -5480,7 +5480,7 @@ de
 excipientes
 ver
 seccion
-6.1.
+6.1
 3
 forma
 farmaceutica
@@ -7797,12 +7797,12 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 raras
 1
-10.000,
+10.000
 1
 1.000
 muy
@@ -8587,7 +8587,7 @@ pacientes
 en
 tratamiento
 con
-1.000,
+1.000
 2.000
 o
 3.000

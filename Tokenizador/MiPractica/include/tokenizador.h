@@ -104,7 +104,11 @@ public:
     ~Tokenizador();
     Tokenizador& operator=(const Tokenizador&);
 
-    void Tokenizar(const std::string& str, std::list<std::string>& tokens) const;
+    void Tokenizar(const std::string& str, std::list<std::string>& tokens) const {
+        tokens.clear();
+        buffer.clear();
+        TokenizarImpl(str, tokens);
+    }
     bool Tokenizar(const std::string& i, const std::string& f) const; 
     bool Tokenizar(const std::string& i) const;
     bool TokenizarListaFicheros(const std::string& i) const; 
@@ -119,6 +123,10 @@ public:
 
     void PasarAminuscSinAcentos(const bool& nuevoPasarAminuscSinAcentos);
     bool PasarAminuscSinAcentos();
+
+    // Borrar!
+    bool esDelimitador(char c) const { return propiedades[(unsigned char)c] & ES_DELIMITADOR; }
+    unsigned char getProps(char c) const { return propiedades[(unsigned char)c]; }
 
 private:
     std::string delimiters;
@@ -139,7 +147,19 @@ private:
     static const unsigned char TRIGGER_MULTI  = 0x40;
     static const unsigned char ES_EMAIL_SAFE  = 0x80;
 
-    void TokenizarStream(std::string_view str, std::ostream& salida) const;
+    template<typename Output>
+    void TokenizarImpl(std::string_view str, Output& salida) const;
+    static void pushToken(std::list<std::string>& tokens, const std::string& buffer) {
+        tokens.push_back(buffer);
+    }
+    static void pushToken(std::ostream& salida, const std::string& buffer) {
+        salida << buffer << '\n';
+    }
+    
+    void TokenizarStream(std::string_view str, std::ostream& salida) const {
+        buffer.clear();
+        TokenizarImpl(str, salida);
+    }
 };
 
 #endif // TOKENIZADOR_H

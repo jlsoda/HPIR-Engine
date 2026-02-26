@@ -5,7 +5,7 @@
 
 using namespace std;
 
-///////// Comprobación de que vacíe la lista resultado
+///////// Comprobaciï¿½n de que vacï¿½e la lista resultado
 
 void imprimirListaSTL(const list<string>& cadena)
 {
@@ -17,40 +17,36 @@ void imprimirListaSTL(const list<string>& cadena)
         cout << endl;
 }
 
-int
-main(void)
-{
+int main(void) {
 	bool kCasosEspeciales = true, kpasarAminusculas = false;
 
 	list<string> lt1, lt2;
 
-Tokenizador a("-#", true, false); 
-list<string> tokens; 
+	Tokenizador a("-#", true, false); 
+	list<string> tokens; 
 
-a.DelimitadoresPalabra("@.&");
-a.Tokenizar("U.S.A p1 e.g. p2. La", tokens);
+	a.DelimitadoresPalabra("@.&");
+	a.Tokenizar("U.S.A p1 e.g. p2. La", tokens);
 	imprimirListaSTL(tokens);
 
-a.DelimitadoresPalabra("");
-a.Tokenizar("U.S.A.U.S.A .p1 p1 e.g p2. La", tokens);
+	a.DelimitadoresPalabra("");
+	a.Tokenizar("U.S.A.U.S.A .p1 p1 e.g p2. La", tokens);
 	imprimirListaSTL(tokens);
 
-a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
+	a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
 	imprimirListaSTL(tokens);
 
-a.DelimitadoresPalabra("&");
-a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
+	a.DelimitadoresPalabra("&");
+	a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
 	imprimirListaSTL(tokens);
 
-
-a.PasarAminuscSinAcentos(true);
-a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
+	a.PasarAminuscSinAcentos(true);
+	a.Tokenizar("a&U.S.A p1 e.g p2. La", tokens);
 	imprimirListaSTL(tokens);
 
-a.DelimitadoresPalabra(".&");
-a.CasosEspeciales (false);
-a.Tokenizar("a&U.S.A p1 e.g. p2. La", tokens);
+	a.DelimitadoresPalabra(".&");
+	a.CasosEspeciales(false);
+	//cout << a.esDelimitador('.') << a.esDelimitador('&') << a.esDelimitador(' ') << endl;
+	a.Tokenizar("a&U.S.A p1 e.g. p2. La", tokens);
 	imprimirListaSTL(tokens);
-
-
 }

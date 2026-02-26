@@ -109,7 +109,7 @@ de
 excipientes
 ver
 seccion
-6.1.
+6.1
 3
 forma
 farmaceutica
@@ -1055,7 +1055,7 @@ describe
 en
 la
 seccion
-4.8.
+4.8
 3
 tabla
 1
@@ -4461,7 +4461,7 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 reacciones
@@ -4683,7 +4683,7 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 reacciones
@@ -5451,7 +5451,7 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 reacciones
@@ -5911,7 +5911,7 @@ frecuentes
 poco
 frecuentes
 1
-1.000,
+1.000
 1
 100
 fueron
@@ -6674,7 +6674,7 @@ fue
 de
 grados
 0
-1,5.
+1,5
 estos
 grados
 de
@@ -7528,7 +7528,7 @@ doxorubicina
 relacion
 de
 riesgo
-3,16,
+3,16
 p
 0,001
 a
@@ -7607,10 +7607,10 @@ de
 95
 %
 ci
-1,000,
+1,000
 1,478
 p
-0,050.
+0,050
 las
 tasas
 de
@@ -7664,10 +7664,10 @@ de
 95
 %
 ci
-1,066,
+1,066
 1,923
 p
-0,017.
+0,017
 las
 tasas
 de
@@ -7721,10 +7721,10 @@ de
 95
 %
 ci
-0,823,
+0,823
 1,387
 p
-0,618.
+0,618
 las
 tasas
 de
@@ -7868,7 +7868,7 @@ ic
 21-47
 %
 p
-0,0001,
+0,0001
 basada
 en
 407
@@ -7951,7 +7951,7 @@ ic
 29-57
 %
 p
-0,0001.
+0,0001
 la
 mediana
 del
@@ -9297,7 +9297,7 @@ mencionados
 en
 la
 seccion
-6.6.
+6.6
 6.3
 periodo
 de
