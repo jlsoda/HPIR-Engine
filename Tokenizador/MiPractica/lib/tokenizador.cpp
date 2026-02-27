@@ -6,6 +6,10 @@
 #include <sys/types.h>
 #include <dirent.h> 
 
+#include <sys/mman.h>
+#include <fcntl.h>
+#include <unistd.h>
+
 using namespace std;
 
 #define likely(x)       __builtin_expect(!!(x), 1)
@@ -16,7 +20,7 @@ using namespace std;
 Tokenizador::Tokenizador() {
     casosEspeciales = true;
     pasarAminuscSinAcentos = false;
-    buffer.reserve(16);
+    buffer.reserve(100);
     const string def = ",;:.-/+*\\ '\"{}[]()<>?!&#=\t@"; 
     DelimitadoresPalabra(def);
 }
@@ -286,45 +290,88 @@ template void Tokenizador::TokenizarImpl<std::ostream>(std::string_view, std::os
 
 // MÉTODOS DE FICHEROS
 
-bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
-    // Comprobaciones
-    struct stat info;
-    if (stat(NomFichEntr.c_str(), &info) == 0 && S_ISDIR(info.st_mode)) {
-        cerr << "ERROR: El archivo de entrada es un directorio: " << NomFichEntr << endl;
-        return false;
-    }
-    ifstream i(NomFichEntr.c_str());
-    if (!i) {
-        cerr << "ERROR: No existe el archivo: " << NomFichEntr << endl;
-        return false;
-    }
-    ofstream f;
+// bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
+//     // Comprobaciones
+//     struct stat info;
+//     if (stat(NomFichEntr.c_str(), &info) == 0 && S_ISDIR(info.st_mode)) {
+//         cerr << "ERROR: El archivo de entrada es un directorio: " << NomFichEntr << endl;
+//         return false;
+//     }
+//     ifstream i(NomFichEntr.c_str());
+//     if (!i) {
+//         cerr << "ERROR: No existe el archivo: " << NomFichEntr << endl;
+//         return false;
+//     }
+//     ofstream f;
     
-    // Buffer
-    char bufferSalida[8192];
-    f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
+//     // Buffer
+//     char bufferSalida[1024*1024];
+//     f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
+//     f.open(NomFichSal.c_str());
+//     if (!f) {
+//         cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
+//         return false;
+//     }
+    
+//     // Entrada
+//     /*
+//     string cadena;
+//     while (getline(i, cadena)) {
+//         if (!cadena.empty()) {
+//             TokenizarStream(cadena, f);
+//         }
+//     }
+//     */
+//     char lineaEntrada[256];
+//     while (i.getline(lineaEntrada, sizeof(lineaEntrada))) {
+//         size_t leidos = i.gcount(); 
+        
+//         if (leidos > 0)
+//             TokenizarStream(std::string_view(lineaEntrada), f);  
+//     }
+//     return true;
+// }
+
+bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
+    // Comprobar
+    struct stat info;
+    if (stat(NomFichEntr.c_str(), &info) != 0 || S_ISDIR(info.st_mode)) {
+        cerr << "El archivo " << NomFichEntr << " no existe" << endl;
+        return false;
+    }
+
+    // Leer
+    FILE* i = fopen(NomFichEntr.c_str(), "rb");
+    if (!i) {
+        cerr << "ERROR: No se pudo abrir el archivo: " << NomFichEntr << endl;
+        return false;
+    }
+
+    size_t fileSize = info.st_size;
+    std::string contenido;
+    
+    if (fileSize > 0) {
+        contenido.resize(fileSize);
+        size_t leidos = fread(contenido.data(), 1, fileSize, i);
+    }
+    fclose(i);
+
+    // Escribir
+    ofstream f;
+    std::vector<char> bufferSalida(1024 * 1024); 
+    f.rdbuf()->pubsetbuf(bufferSalida.data(), bufferSalida.size());
+    
     f.open(NomFichSal.c_str());
     if (!f) {
         cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
         return false;
     }
-    
-    // Entrada
-    /*
-    string cadena;
-    while (getline(i, cadena)) {
-        if (!cadena.empty()) {
-            TokenizarStream(cadena, f);
-        }
+
+    // TOKENIZACIÓN
+    if (!contenido.empty()) {
+        TokenizarStream(contenido, f);
     }
-    */
-    char lineaEntrada[256];
-    while (i.getline(lineaEntrada, sizeof(lineaEntrada))) {
-        size_t leidos = i.gcount(); 
-        
-        if (leidos > 0)
-            TokenizarStream(std::string_view(lineaEntrada), f);  
-    }
+
     return true;
 }
 

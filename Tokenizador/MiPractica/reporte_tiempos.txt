@@ -1,0 +1,734 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 21.43      0.06     0.06 86997932     0.00     0.00  main
+ 14.29      0.10     0.04 33072639     0.00     0.00  std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base()
+ 14.29      0.14     0.04                             _init
+ 10.71      0.17     0.03 39638783     0.00     0.00  void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const
+  8.93      0.20     0.03 16030059     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string()
+  7.14      0.21     0.02 19008590     0.00     0.00  std::__detail::_List_node_header::_M_init()
+  7.14      0.23     0.02                             std::basic_string_view<char, std::char_traits<char> >::length() const
+  3.57      0.24     0.01 16099345     0.00     0.00  std::char_traits<char>::copy(char*, char const*, unsigned long)
+  3.57      0.26     0.01     1442     6.93     6.93  std::__detail::_List_node_header::_List_node_header()
+  3.57      0.27     0.01                             std::__detail::_List_node_base::_M_base() const
+  3.57      0.28     0.01                             std::__detail::_List_node_header::_M_base()
+  1.79      0.28     0.01                             std::basic_string_view<char, std::char_traits<char> >::size() const
+  0.00      0.28     0.00 33077675     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long)
+  0.00      0.28     0.00 33073356     0.00     0.00  std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl()
+  0.00      0.28     0.00 16096461     0.00     0.00  std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const
+  0.00      0.28     0.00 16096461     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data()
+  0.00      0.28     0.00 16093581     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const
+  0.00      0.28     0.00  3033756     0.00     0.00  Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+  0.00      0.28     0.00   289165     0.00     0.04  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.28     0.00   289165     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long)
+  0.00      0.28     0.00    42224     0.00     0.00  std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int)
+  0.00      0.28     0.00    41498     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end()
+  0.00      0.28     0.00    40064     0.00     0.00  std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::push_back(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.28     0.00     6470     0.00     0.00  Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const
+  0.00      0.28     0.00     4303     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back()
+  0.00      0.28     0.00     2880     0.00     0.00  std::char_traits<char>::assign(char&, char const&)
+  0.00      0.28     0.00     2151     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+  0.00      0.28     0.00     2151     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.28     0.00     1442     0.00     0.00  __gnu_cxx::char_traits<char>::eq(char const&, char const&)
+  0.00      0.28     0.00     1442     0.00     0.02  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const
+  0.00      0.28     0.00     1442     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear()
+  0.00      0.28     0.00     1441     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+  0.00      0.28     0.00     1434     0.00     0.00  std::_Vector_base<char, std::allocator<char> >::~_Vector_base()
+  0.00      0.28     0.00     1434     0.00     0.00  std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long)
+  0.00      0.28     0.00     1434     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+  0.00      0.28     0.00     1434     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+  0.00      0.28     0.00     1434     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+  0.00      0.28     0.00      718     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const
+  0.00      0.28     0.00      717     0.00     0.00  Tokenizador::CasosEspeciales()
+  0.00      0.28     0.00      717     0.00     0.00  Tokenizador::AnyadirDelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  0.00      0.28     0.00      717     0.00     0.03  Tokenizador::operator=(Tokenizador const&)
+  0.00      0.28     0.00      717     0.00     0.00  void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const
+  0.00      0.28     0.00      717     0.00     0.00  std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const
+  0.00      0.28     0.00      717     0.00     0.00  std::array<unsigned char, 256ul>::operator[](unsigned long) const
+  0.00      0.28     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const
+  0.00      0.28     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const
+  0.00      0.28     0.00      717     0.00     0.00  std::_Vector_base<char, std::allocator<char> >::_M_deallocate(char*, unsigned long)
+  0.00      0.28     0.00      717     0.00     0.01  std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&)
+  0.00      0.28     0.00      717     0.00     0.01  std::__new_allocator<char>::deallocate(char*, unsigned long)
+  0.00      0.28     0.00      717     0.00     0.00  std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long)
+  0.00      0.28     0.00      717     0.00     0.02  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long)
+  0.00      0.28     0.00      717     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_cold(char*, unsigned long, char const*, unsigned long, unsigned long)
+  0.00      0.28     0.00      717     0.00     0.00  char* std::__uninitialized_default_n_a<char*, unsigned long, char>(char*, unsigned long, std::allocator<char>&)
+  0.00      0.28     0.00        3     0.00     0.00  std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::~_List_impl()
+  0.00      0.28     0.00        3     0.00     0.00  std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_base()
+  0.00      0.28     0.00        3     0.00     0.01  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+  0.00      0.28     0.00        3     0.00     0.00  std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::list()
+  0.00      0.28     0.00        1     0.00     0.00  Tokenizador::CasosEspeciales(bool const&)
+  0.00      0.28     0.00        1     0.00     0.02  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const
+  0.00      0.28     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const
+  0.00      0.28     0.00        1     0.00     0.00  std::_Vector_base<char, std::allocator<char> >::_M_create_storage(unsigned long)
+  0.00      0.28     0.00        1     0.00     0.00  std::vector<char, std::allocator<char> >::data()
+  0.00      0.28     0.00        1     0.00     0.00  std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_init()
+  0.00      0.28     0.00        1     0.00     0.00  void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long)
+  0.00      0.28     0.00        1     0.00     0.00  void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag)
+  0.00      0.28     0.00        1     0.00     0.00  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long)
+
+			Call graph
+
+
+granularity: each sample hit covers 4 byte(s) for 3.57% of 0.28 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     64.3    0.02    0.16                 std::basic_string_view<char, std::char_traits<char> >::length() const [1]
+                0.12    0.04 16049926/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+-----------------------------------------------
+[2]     60.9    0.12    0.05 17107879+177272873 <cycle 1 as a whole> [2]
+                0.06    0.02 86997932+19008595     main <cycle 1> [3]
+                0.03    0.03 39638783+23419879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.03    0.00 16030059             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() <cycle 1> [7]
+                0.01    0.00 16099345             std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+                0.00    0.00    1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                0.00    0.00 16096461             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const <cycle 1> [69]
+                0.00    0.00 16093581             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                0.00    0.00 3033756             Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                0.00    0.00  289165             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+                0.00    0.00   42224             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                0.00    0.00   41498             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+                0.00    0.00    2880             std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                0.00    0.00    2151             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+                0.00    0.00    2151             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) <cycle 1> [80]
+                0.00    0.00    1441             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() <cycle 1> [84]
+                0.00    0.00    1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+                0.00    0.00    1434             std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+                0.00    0.00    1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+                0.00    0.00     718             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+                0.00    0.00     717             std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+                0.00    0.00     717             std::array<unsigned char, 256ul>::operator[](unsigned long) const <cycle 1> [93]
+                0.00    0.00     717             std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const <cycle 1> [92]
+                0.00    0.00     717             void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+                0.00    0.00       1             void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) <cycle 1> [109]
+                0.00    0.00       1             Tokenizador::CasosEspeciales(bool const&) <cycle 1> [103]
+                0.00    0.00       1             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const <cycle 1> [104]
+-----------------------------------------------
+                             19008595             main <cycle 1> [3]
+                                   1             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const <cycle 1> [104]
+                                   1             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                                   2             void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) <cycle 1> [109]
+                                   3             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() <cycle 1> [84]
+                                 719             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+                               41505             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const <cycle 1> [69]
+                             3324397             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                             16096461             std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+                             19007147             std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                             48149778             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() <cycle 1> [7]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [46]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [44]
+                0.00    0.00       1/17107879     __gnu_cxx::__aligned_membuf<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_M_ptr() const [50]
+                0.00    0.00       1/17107879     Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [20]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [49]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [57]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::resize(unsigned long, char) [55]
+                0.00    0.00       1/17107879     std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_iterator(std::__detail::_List_node_base*) [51]
+                0.00    0.00       3/17107879     imprimirListaSTL(std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) [43]
+                0.00    0.00       3/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [42]
+                0.00    0.00     717/17107879     Tokenizador::Tokenizador(Tokenizador const&) [24]
+                0.00    0.00     717/17107879     Tokenizador::operator=(Tokenizador const&) [26]
+                0.00    0.00     717/17107879     std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&) [34]
+                0.00    0.00     717/17107879     std::_Vector_base<char, std::allocator<char> >::~_Vector_base() [33]
+                0.00    0.00    1442/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const [22]
+                0.00    0.00   41497/17107879     std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::end() [19]
+                0.00    0.00   41498/17107879     void std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [18]
+                0.00    0.00  289165/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+[3]     28.6    0.06    0.02 86997932+19008595 main <cycle 1> [3]
+                0.02    0.00 19007147/19008590     std::__detail::_List_node_header::_M_init() [8]
+                0.00    0.00    1445/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+                0.00    0.00       3/3           std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::list() [102]
+                                1441             std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                                1441             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() <cycle 1> [84]
+                                   1             Tokenizador::CasosEspeciales(bool const&) <cycle 1> [103]
+                                   1             void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) <cycle 1> [109]
+                             19008595             main <cycle 1> [3]
+-----------------------------------------------
+                             23419879             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                   1             void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) <cycle 1> [109]
+                                   1             Tokenizador::CasosEspeciales(bool const&) <cycle 1> [103]
+                                 717             Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                                 717             std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const <cycle 1> [92]
+                                 717             std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+                                1440             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+                               41498             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+                              369293             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+                             38590191             void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [53]
+                0.00    0.00       1/17107879     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_const_iterator(std::__detail::_List_node_base const*) [52]
+                0.00    0.00       1/17107879     void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [54]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [56]
+                0.00    0.00       1/17107879     void std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [18]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [48]
+                0.00    0.00       2/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [47]
+                0.00    0.00       2/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [46]
+                0.00    0.00       4/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [44]
+                0.00    0.00      25/17107879     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_destroy_node(std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >*) [41]
+                0.00    0.00     717/17107879     std::__new_allocator<char>::deallocate(char*, unsigned long) [35]
+                0.00    0.00     717/17107879     __gnu_cxx::__aligned_membuf<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_M_addr() [36]
+                0.00    0.00     717/17107879     Tokenizador::operator=(Tokenizador const&) [26]
+                0.00    0.00     717/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [31]
+                0.00    0.00     717/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [29]
+                0.00    0.00    1434/17107879     Tokenizador::Tokenizador(Tokenizador const&) [24]
+                0.00    0.00    1435/17107879     Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [20]
+                0.00    0.00    2151/17107879     Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [27]
+                0.00    0.00    2152/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [25]
+                0.00    0.00    3585/17107879     Tokenizador::Tokenizador() [21]
+                0.00    0.00   41497/17107879     std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::end() [19]
+                0.00    0.00  289165/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*) [17]
+                0.00    0.00  289165/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+[4]     19.8    0.03    0.03 39638783+23419879 void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.02    0.00 16975461/33072639     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+                0.00    0.00     719/1442        std::__detail::_List_node_header::_List_node_header() [13]
+                0.00    0.00     719/19008590     std::__detail::_List_node_header::_M_init() [8]
+                0.00    0.00    1438/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+                0.00    0.00    1434/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+                0.00    0.00     719/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [83]
+                0.00    0.00       1/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+                0.00    0.00       1/1           std::vector<char, std::allocator<char> >::data() [106]
+                             3324397             main <cycle 1> [3]
+                             2912130             Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                                1434             std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                                 719             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                                 719             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                                 719             std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                                 717             std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const <cycle 1> [92]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+                                 717             std::array<unsigned char, 256ul>::operator[](unsigned long) const <cycle 1> [93]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+                                   1             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const <cycle 1> [104]
+                             23419879             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                0.00    0.00       3/33072639     std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::end() const [58]
+                0.00    0.00    1442/33072639     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_const_iterator() [40]
+                0.00    0.00    2152/33072639     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [25]
+                0.02    0.00 16093581/33072639     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [9]
+                0.02    0.00 16975461/33072639     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[5]     14.3    0.04    0.00 33072639         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+-----------------------------------------------
+                                                 <spontaneous>
+[6]     14.3    0.04    0.00                 _init [6]
+-----------------------------------------------
+                             16030059             void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+[7]      8.9    0.03    0.00 16030059         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() <cycle 1> [7]
+                             48149778             main <cycle 1> [3]
+-----------------------------------------------
+                0.00    0.00       1/19008590     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [39]
+                0.00    0.00       1/19008590     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                0.00    0.00       2/19008590     std::basic_string_view<char, std::char_traits<char> >::basic_string_view(char const*, unsigned long) [59]
+                0.00    0.00     719/19008590     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     720/19008590     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+                0.02    0.00 19007147/19008590     main <cycle 1> [3]
+[8]      7.1    0.02    0.00 19008590         std::__detail::_List_node_header::_M_init() [8]
+-----------------------------------------------
+                                                 <spontaneous>
+[9]      7.0    0.00    0.02                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() const [9]
+                0.02    0.00 16093581/33072639     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+-----------------------------------------------
+                0.00    0.01  289165/289165      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [11]
+[10]     3.8    0.00    0.01  289165         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+                0.00    0.00     720/1442        std::__detail::_List_node_header::_List_node_header() [13]
+                0.00    0.00  289165/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00  289165/17107879     main <cycle 1> [3]
+                0.00    0.00     720/17107879     std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                0.00    0.00     720/19008590     std::__detail::_List_node_header::_M_init() [8]
+                0.00    0.00       3/17107879     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+-----------------------------------------------
+                                                 <spontaneous>
+[11]     3.8    0.00    0.01                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [11]
+                0.00    0.01  289165/289165      std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+-----------------------------------------------
+                                2880             std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                             16093581             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                0.00    0.00    1442/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const [22]
+                0.00    0.00    1442/17107879     std::operator!=(std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&) [28]
+[12]     3.6    0.01    0.00 16099345         std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+                             16096461             main <cycle 1> [3]
+                             16096461             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const <cycle 1> [69]
+-----------------------------------------------
+                0.00    0.00       1/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [39]
+                0.00    0.00       2/1442        __gnu_cxx::char_traits<char>::length(char const*) [32]
+                0.00    0.00     719/1442        void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     720/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+[13]     3.6    0.01    0.00    1442         std::__detail::_List_node_header::_List_node_header() [13]
+-----------------------------------------------
+                                                 <spontaneous>
+[14]     3.6    0.01    0.00                 std::__detail::_List_node_base::_M_base() const [14]
+-----------------------------------------------
+                                                 <spontaneous>
+[15]     3.6    0.01    0.00                 std::__detail::_List_node_header::_M_base() [15]
+-----------------------------------------------
+                                                 <spontaneous>
+[16]     1.8    0.01    0.00                 std::basic_string_view<char, std::char_traits<char> >::size() const [16]
+-----------------------------------------------
+                                                 <spontaneous>
+[17]     1.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(char const*) [17]
+                0.00    0.00  289165/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[18]     0.3    0.00    0.00                 void std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [18]
+                0.00    0.00   41498/17107879     main <cycle 1> [3]
+                0.00    0.00   41497/17107879     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+-----------------------------------------------
+                                                 <spontaneous>
+[19]     0.3    0.00    0.00                 std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::end() [19]
+                0.00    0.00   41497/17107879     main <cycle 1> [3]
+                0.00    0.00   41497/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[20]     0.0    0.00    0.00                 Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [20]
+                0.00    0.00     717/717         Tokenizador::operator=(Tokenizador const&) [26]
+                0.00    0.00    1435/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[21]     0.0    0.00    0.00                 Tokenizador::Tokenizador() [21]
+                0.00    0.00    3585/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                0.00    0.00    1442/1442        std::char_traits<char>::length(char const*) [23]
+[22]     0.0    0.00    0.00    1442         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const [22]
+                0.00    0.00    1442/17107879     main <cycle 1> [3]
+                0.00    0.00    1442/17107879     std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+-----------------------------------------------
+                                                 <spontaneous>
+[23]     0.0    0.00    0.00                 std::char_traits<char>::length(char const*) [23]
+                0.00    0.00    1442/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const [22]
+-----------------------------------------------
+                                                 <spontaneous>
+[24]     0.0    0.00    0.00                 Tokenizador::Tokenizador(Tokenizador const&) [24]
+                0.00    0.00    1434/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/17107879     Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                0.00    0.00     717/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[25]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() [25]
+                0.00    0.00    2152/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00    2152/33072639     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+-----------------------------------------------
+                0.00    0.00     717/717         Tokenizador::DelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [20]
+[26]     0.0    0.00    0.00     717         Tokenizador::operator=(Tokenizador const&) [26]
+                0.00    0.00     717/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/717         std::__new_allocator<char>::deallocate(char*, unsigned long) [35]
+                0.00    0.00     717/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[27]     0.0    0.00    0.00                 Tokenizador::Tokenizador(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool const&, bool const&) [27]
+                0.00    0.00    2151/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[28]     0.0    0.00    0.00                 std::operator!=(std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&) [28]
+                0.00    0.00    1442/17107879     std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+                0.00    0.00    1442/1442        __gnu_cxx::char_traits<char>::eq(char const&, char const&) [82]
+-----------------------------------------------
+                0.00    0.00     717/717         char* std::vector<char, std::allocator<char> >::_M_data_ptr<char>(char*) const [30]
+[29]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [29]
+                0.00    0.00     717/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                0.00    0.00     717/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+-----------------------------------------------
+                                                 <spontaneous>
+[30]     0.0    0.00    0.00                 char* std::vector<char, std::allocator<char> >::_M_data_ptr<char>(char*) const [30]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [29]
+-----------------------------------------------
+                                                 <spontaneous>
+[31]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [31]
+                0.00    0.00    1434/1434        std::_Vector_base<char, std::allocator<char> >::~_Vector_base() [33]
+                0.00    0.00     717/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[32]     0.0    0.00    0.00                 __gnu_cxx::char_traits<char>::length(char const*) [32]
+                0.00    0.00       2/1442        std::__detail::_List_node_header::_List_node_header() [13]
+                0.00    0.00       2/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [83]
+-----------------------------------------------
+                0.00    0.00    1434/1434        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char>&&) [31]
+[33]     0.0    0.00    0.00    1434         std::_Vector_base<char, std::allocator<char> >::~_Vector_base() [33]
+                0.00    0.00     717/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*) [37]
+[34]     0.0    0.00    0.00     717         std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&) [34]
+                0.00    0.00     717/17107879     main <cycle 1> [3]
+                0.00    0.00     717/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                0.00    0.00     717/717         Tokenizador::operator=(Tokenizador const&) [26]
+[35]     0.0    0.00    0.00     717         std::__new_allocator<char>::deallocate(char*, unsigned long) [35]
+                0.00    0.00     717/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[36]     0.0    0.00    0.00                 __gnu_cxx::__aligned_membuf<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_M_addr() [36]
+                0.00    0.00     717/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[37]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*) [37]
+                0.00    0.00     717/717         std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&) [34]
+                0.00    0.00     717/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                                                 <spontaneous>
+[38]     0.0    0.00    0.00                 std::__allocated_obj<std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > std::__allocate_guarded_obj<std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) [38]
+                0.00    0.00     717/17107879     Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+-----------------------------------------------
+                                                 <spontaneous>
+[39]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::empty() const [39]
+                0.00    0.00       1/1442        std::__detail::_List_node_header::_List_node_header() [13]
+                0.00    0.00       1/19008590     std::__detail::_List_node_header::_M_init() [8]
+-----------------------------------------------
+                                                 <spontaneous>
+[40]     0.0    0.00    0.00                 std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_const_iterator() [40]
+                0.00    0.00    1442/33072639     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+-----------------------------------------------
+                                                 <spontaneous>
+[41]     0.0    0.00    0.00                 std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_destroy_node(std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >*) [41]
+                0.00    0.00      25/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[42]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [42]
+                0.00    0.00       3/17107879     main <cycle 1> [3]
+                0.00    0.00       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [45]
+-----------------------------------------------
+                                                 <spontaneous>
+[43]     0.0    0.00    0.00                 imprimirListaSTL(std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) [43]
+                0.00    0.00       3/17107879     main <cycle 1> [3]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [47]
+                0.00    0.00       1/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                                                 <spontaneous>
+[44]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::max_size() const [44]
+                0.00    0.00       4/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                0.00    0.00       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::~_Alloc_hider() [42]
+[45]     0.0    0.00    0.00       3         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [45]
+                0.00    0.00       3/17107879     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                0.00    0.00 33072639/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+                0.00    0.00 33072639/33073356     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl() [68]
+-----------------------------------------------
+                                                 <spontaneous>
+[46]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [46]
+                0.00    0.00       2/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+                0.00    0.00       1/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                0.00    0.00       1/1           imprimirListaSTL(std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) [43]
+[47]     0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [47]
+                0.00    0.00       2/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[48]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [48]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                0.00    0.00       1/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+-----------------------------------------------
+                                                 <spontaneous>
+[49]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [49]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+                0.00    0.00       1/17107879     std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                0.00    0.00     720/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [83]
+-----------------------------------------------
+                                                 <spontaneous>
+[50]     0.0    0.00    0.00                 __gnu_cxx::__aligned_membuf<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_M_ptr() const [50]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[51]     0.0    0.00    0.00                 std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_iterator(std::__detail::_List_node_base*) [51]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+                0.00    0.00       1/1           std::_Vector_base<char, std::allocator<char> >::_M_create_storage(unsigned long) [105]
+-----------------------------------------------
+                                                 <spontaneous>
+[52]     0.0    0.00    0.00                 std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_const_iterator(std::__detail::_List_node_base const*) [52]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[53]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [53]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/1           std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_init() [107]
+-----------------------------------------------
+                                                 <spontaneous>
+[54]     0.0    0.00    0.00                 void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_copy_chars<char const*>(char*, char const*, char const*) [54]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[55]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::resize(unsigned long, char) [55]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[56]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [56]
+                0.00    0.00       1/17107879     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/1           void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long) [108]
+-----------------------------------------------
+                                                 <spontaneous>
+[57]     0.0    0.00    0.00                 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [57]
+                0.00    0.00       1/17107879     main <cycle 1> [3]
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [110]
+-----------------------------------------------
+                                                 <spontaneous>
+[58]     0.0    0.00    0.00                 std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::end() const [58]
+                0.00    0.00       3/33072639     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [5]
+-----------------------------------------------
+                                                 <spontaneous>
+[59]     0.0    0.00    0.00                 std::basic_string_view<char, std::char_traits<char> >::basic_string_view(char const*, unsigned long) [59]
+                0.00    0.00       2/19008590     std::__detail::_List_node_header::_M_init() [8]
+                0.00    0.00       3/3           std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::~_List_impl() [100]
+-----------------------------------------------
+                                1434             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[60]     0.0    0.00    0.00    1434         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                0.00    0.00       1/19008590     std::__detail::_List_node_header::_M_init() [8]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+                                   1             main <cycle 1> [3]
+                                   1             std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+-----------------------------------------------
+                0.00    0.00       1/33077675     void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+                0.00    0.00    1442/33077675     std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::clear() [186]
+                0.00    0.00    1442/33077675     __gnu_cxx::char_traits<char>::eq(char const&, char const&) [82]
+                0.00    0.00 33072639/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [45]
+[67]     0.0    0.00    0.00 33077675         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+-----------------------------------------------
+                0.00    0.00     717/33073356     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [95]
+                0.00    0.00 33072639/33073356     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [45]
+[68]     0.0    0.00    0.00 33073356         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl() [68]
+                0.00    0.00 16096461/16096461     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [70]
+-----------------------------------------------
+                             16096461             std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+[69]     0.0    0.00    0.00 16096461         std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const <cycle 1> [69]
+                               41505             main <cycle 1> [3]
+-----------------------------------------------
+                0.00    0.00 16096461/16096461     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl() [68]
+[70]     0.0    0.00    0.00 16096461         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [70]
+-----------------------------------------------
+                                 719             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                 720             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+                               41498             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [48]
+                0.00    0.00     717/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [29]
+                0.12    0.04 16049926/17107879     std::basic_string_view<char, std::char_traits<char> >::length() const [1]
+[71]     0.0    0.00    0.00 16093581         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+                             16093581             std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+-----------------------------------------------
+                              120192             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+                             2912130             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     717/17107879     Tokenizador::Tokenizador(Tokenizador const&) [24]
+                0.00    0.00     717/17107879     std::__allocated_obj<std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > std::__allocate_guarded_obj<std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) [38]
+[72]     0.0    0.00    0.00 3033756         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                 717             void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+-----------------------------------------------
+                              289165             void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+[73]     0.0    0.00    0.00  289165         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+                              369293             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                              120192             Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+                               40064             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+-----------------------------------------------
+                                   1             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*) <cycle 1> [60]
+                                 719             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00       1/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [49]
+                0.00    0.00       3/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&) [45]
+                0.00    0.00       3/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+                0.00    0.00   41497/17107879     void std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [18]
+[74]     0.0    0.00    0.00   42224         std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) <cycle 1> [74]
+                                 719             main <cycle 1> [3]
+-----------------------------------------------
+                                1434             std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+                               40064             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+[75]     0.0    0.00    0.00   41498         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+                               41498             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                               41498             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+-----------------------------------------------
+                0.00    0.00   40064/40064       void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+[76]     0.0    0.00    0.00   40064         std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::push_back(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [76]
+-----------------------------------------------
+                0.00    0.00       1/6470        imprimirListaSTL(std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) [43]
+                0.00    0.00       1/6470        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) [46]
+                0.00    0.00     717/6470        Tokenizador::Tokenizador() [21]
+                0.00    0.00     717/6470        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append(char const*) [37]
+                0.00    0.00     717/6470        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+                0.00    0.00     717/6470        std::array<unsigned char, 256ul>::operator[](unsigned long) const <cycle 1> [93]
+                0.00    0.00     717/6470        std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&) [34]
+                0.00    0.00    1438/6470        void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00    1445/6470        main <cycle 1> [3]
+[77]     0.0    0.00    0.00    6470         Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+-----------------------------------------------
+                0.00    0.00       1/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::get_allocator() const [48]
+                0.00    0.00     717/4303        std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+                0.00    0.00     717/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [29]
+                0.00    0.00    1434/4303        void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00    1434/4303        std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+[78]     0.0    0.00    0.00    4303         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+-----------------------------------------------
+                                 719             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                1441             main <cycle 1> [3]
+                0.00    0.00     720/17107879     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [10]
+[79]     0.0    0.00    0.00    2880         std::char_traits<char>::assign(char&, char const&) <cycle 1> [79]
+                             19007147             main <cycle 1> [3]
+                                2880             std::char_traits<char>::copy(char*, char const*, unsigned long) <cycle 1> [12]
+-----------------------------------------------
+                                 717             std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+                                1434             std::array<unsigned char, 256ul>::operator[](unsigned long) const <cycle 1> [93]
+[80]     0.0    0.00    0.00    2151         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) <cycle 1> [80]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+-----------------------------------------------
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) <cycle 1> [80]
+[81]     0.0    0.00    0.00    2151         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+                0.00    0.00     717/717         std::_Vector_base<char, std::allocator<char> >::_M_deallocate(char*, unsigned long) [96]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+                                1434             main <cycle 1> [3]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+-----------------------------------------------
+                0.00    0.00    1442/1442        std::operator!=(std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&, std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&) [28]
+[82]     0.0    0.00    0.00    1442         __gnu_cxx::char_traits<char>::eq(char const&, char const&) [82]
+                0.00    0.00    1442/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+-----------------------------------------------
+                0.00    0.00       1/1442        std::vector<char, std::allocator<char> >::size() const [129]
+                0.00    0.00       2/1442        __gnu_cxx::char_traits<char>::length(char const*) [32]
+                0.00    0.00     719/1442        void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                0.00    0.00     720/1442        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(char const*) [49]
+[83]     0.0    0.00    0.00    1442         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear() [83]
+-----------------------------------------------
+                                1441             main <cycle 1> [3]
+[84]     0.0    0.00    0.00    1441         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() <cycle 1> [84]
+                0.00    0.00       3/3           std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_base() [101]
+                                   3             main <cycle 1> [3]
+-----------------------------------------------
+                                1434             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[85]     0.0    0.00    0.00    1434         std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+                0.00    0.00     717/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) <cycle 1> [80]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+-----------------------------------------------
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                 717             std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+[86]     0.0    0.00    0.00    1434         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) <cycle 1> [86]
+                0.00    0.00     717/33077675     std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [67]
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+-----------------------------------------------
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                 717             std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long) <cycle 1> [85]
+[87]     0.0    0.00    0.00    1434         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [95]
+                0.00    0.00     717/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+                                 717             std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+-----------------------------------------------
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+                0.00    0.00       1/17107879     void std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [18]
+[88]     0.0    0.00    0.00     718         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const <cycle 1> [88]
+                                1440             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                                 720             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const <cycle 1> [71]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_move(char*, char const*, unsigned long) [180]
+[89]     0.0    0.00    0.00     717         Tokenizador::CasosEspeciales() [89]
+-----------------------------------------------
+                0.00    0.00     717/717         char* std::__uninitialized_default_n_a<char*, unsigned long, char>(char*, unsigned long, std::allocator<char>&) [99]
+[90]     0.0    0.00    0.00     717         Tokenizador::AnyadirDelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [90]
+-----------------------------------------------
+                                 717             Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const <cycle 1> [72]
+[91]     0.0    0.00    0.00     717         void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const <cycle 1> [91]
+                0.00    0.00   40064/40064       std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::push_back(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [76]
+                             38590191             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+                             16030059             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string() <cycle 1> [7]
+                              289165             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long) <cycle 1> [73]
+-----------------------------------------------
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[92]     0.0    0.00    0.00     717         std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const <cycle 1> [92]
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[93]     0.0    0.00    0.00     717         std::array<unsigned char, 256ul>::operator[](unsigned long) const <cycle 1> [93]
+                0.00    0.00     717/6470        Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [77]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long) <cycle 1> [80]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_get_Node_allocator() [166]
+[94]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [94]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+[95]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [95]
+                0.00    0.00     717/33073356     std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl() [68]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) <cycle 1> [81]
+[96]     0.0    0.00    0.00     717         std::_Vector_base<char, std::allocator<char> >::_M_deallocate(char*, unsigned long) [96]
+-----------------------------------------------
+                                 717             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char) <cycle 1> [87]
+[97]     0.0    0.00    0.00     717         std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) <cycle 1> [97]
+                0.00    0.00    1434/4303        std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back() [78]
+                                1434             std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() <cycle 1> [75]
+                                 717             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__allocated_obj<std::allocator<std::_List_node<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::~__allocated_obj() [147]
+[98]     0.0    0.00    0.00     717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_cold(char*, unsigned long, char const*, unsigned long, unsigned long) [98]
+-----------------------------------------------
+                0.00    0.00     717/717         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::allocator<char> const&) [184]
+[99]     0.0    0.00    0.00     717         char* std::__uninitialized_default_n_a<char*, unsigned long, char>(char*, unsigned long, std::allocator<char>&) [99]
+                0.00    0.00     717/717         Tokenizador::AnyadirDelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [90]
+-----------------------------------------------
+                0.00    0.00       3/3           std::basic_string_view<char, std::char_traits<char> >::basic_string_view(char const*, unsigned long) [59]
+[100]    0.0    0.00    0.00       3         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::~_List_impl() [100]
+-----------------------------------------------
+                0.00    0.00       3/3           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string() <cycle 1> [84]
+[101]    0.0    0.00    0.00       3         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_base() [101]
+-----------------------------------------------
+                0.00    0.00       3/3           main <cycle 1> [3]
+[102]    0.0    0.00    0.00       3         std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::list() [102]
+-----------------------------------------------
+                                   1             main <cycle 1> [3]
+[103]    0.0    0.00    0.00       1         Tokenizador::CasosEspeciales(bool const&) <cycle 1> [103]
+                                   1             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                                   1             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[104]    0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const <cycle 1> [104]
+                                   1             main <cycle 1> [3]
+-----------------------------------------------
+                0.00    0.00       1/1           std::_List_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_List_iterator(std::__detail::_List_node_base*) [51]
+[105]    0.0    0.00    0.00       1         std::_Vector_base<char, std::allocator<char> >::_M_create_storage(unsigned long) [105]
+-----------------------------------------------
+                0.00    0.00       1/1           void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+[106]    0.0    0.00    0.00       1         std::vector<char, std::allocator<char> >::data() [106]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Alloc_hider::_Alloc_hider(char*, std::allocator<char> const&) [53]
+[107]    0.0    0.00    0.00       1         std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_init() [107]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator+=(char) [56]
+[108]    0.0    0.00    0.00       1         void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long) [108]
+-----------------------------------------------
+                                   1             main <cycle 1> [3]
+[109]    0.0    0.00    0.00       1         void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) <cycle 1> [109]
+                                   2             main <cycle 1> [3]
+                                   1             void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const <cycle 1> [4]
+-----------------------------------------------
+                0.00    0.00       1/1           std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::__str_concat<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::value_type const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size_type, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::allocator_type const&) [57]
+[110]    0.0    0.00    0.00       1         std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long) [110]
+-----------------------------------------------
+
+Index by function name
+
+ [103] Tokenizador::CasosEspeciales(bool const&) [79] std::char_traits<char>::assign(char&, char const&) [85] std::enable_if<std::__and_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, std::basic_string_view<char, std::char_traits<char> > >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const*> >, std::__not_<std::is_convertible<std::basic_string_view<char, std::char_traits<char> > const&, char const*> > >::value, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>::type std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::append<std::basic_string_view<char, std::char_traits<char> > >(std::basic_string_view<char, std::char_traits<char> > const&, unsigned long, unsigned long)
+  [89] Tokenizador::CasosEspeciales() [96] std::_Vector_base<char, std::allocator<char> >::_M_deallocate(char*, unsigned long) [10] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  [90] Tokenizador::AnyadirDelimitadoresPalabra(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [105] std::_Vector_base<char, std::allocator<char> >::_M_create_storage(unsigned long) [73] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::reserve(unsigned long)
+  [26] Tokenizador::operator=(Tokenizador const&) [34] std::_Vector_base<char, std::allocator<char> >::_Vector_base(unsigned long, std::allocator<char> const&) [80] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+  [82] __gnu_cxx::char_traits<char>::eq(char const&, char const&) [33] std::_Vector_base<char, std::allocator<char> >::~_Vector_base() [81] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  [91] void Tokenizador::TokenizarImpl<std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >(std::basic_string_view<char, std::char_traits<char> >, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [35] std::__new_allocator<char>::deallocate(char*, unsigned long) [86] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+   [4] void Tokenizador::TokenizarImpl<std::ostream>(std::basic_string_view<char, std::char_traits<char> >, std::ostream&) const [74] std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator++(int) [87] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+  [77] Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&) const [97] std::vector<char, std::allocator<char> >::_M_default_initialize(unsigned long) [7] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string()
+  [72] Tokenizador::Tokenizar(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const [106] std::vector<char, std::allocator<char> >::data() [45] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+  [16] std::basic_string_view<char, std::char_traits<char> >::size() const [68] std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::_List_impl() [84] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+   [1] std::basic_string_view<char, std::char_traits<char> >::length() const [100] std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_impl::~_List_impl() [110] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator[](unsigned long)
+  [92] std::basic_string_view<char, std::char_traits<char> >::operator[](unsigned long) const [107] std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_init() [76] std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::push_back(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  [69] std::_List_const_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::operator*() const [101] std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_List_base() [102] std::__cxx11::list<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::list()
+  [93] std::array<unsigned char, 256ul>::operator[](unsigned long) const [5] std::__cxx11::_List_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~_List_base() [15] std::__detail::_List_node_header::_M_base()
+  [94] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_disjunct(char const*) const [29] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) [8] std::__detail::_List_node_header::_M_init()
+  [95] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_check_length(unsigned long, unsigned long, char const*) const [108] void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long) [13] std::__detail::_List_node_header::_List_node_header()
+  [47] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::size() const [109] void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) [99] char* std::__uninitialized_default_n_a<char*, unsigned long, char>(char*, unsigned long, std::allocator<char>&)
+  [71] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::begin() const [70] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_local_data() [60] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+ [104] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::length() const [67] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_set_length(unsigned long) [6] _init
+  [88] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::capacity() const [98] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_cold(char*, unsigned long, char const*, unsigned long, unsigned long) [3] main
+  [22] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >() const [75] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::end() [2] <cycle 1>
+  [14] std::__detail::_List_node_base::_M_base() const [78] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::back()
+  [12] std::char_traits<char>::copy(char*, char const*, unsigned long) [83] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::clear()
