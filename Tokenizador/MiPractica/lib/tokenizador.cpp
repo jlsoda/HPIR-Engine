@@ -148,9 +148,12 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                         while(i < len) {
                             nM = propiedades[(unsigned char)str[i]];
                             if ((nM & ES_DELIMITADOR) && !(nM & ES_URL_SAFE)) break;
+                            if (pasarAminuscSinAcentos) {
+                                buffer.push_back(tokDetail::mapaConversion[(unsigned char)str[i]]);
+                            }
                             i++;
                         }
-                        buffer.append(str, inicio, i - inicio);
+                        if (!pasarAminuscSinAcentos) buffer.append(str, inicio, i - inicio);
                         consumido = true;
                     }
                 }
@@ -234,7 +237,12 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
 
                     // consumir
                     if (esEmailValido) {
-                        buffer.append(str, i, k - i);
+                        if (pasarAminuscSinAcentos)
+                            for (int j = i; j < k; ++j)
+                                buffer.push_back(tokDetail::mapaConversion[(unsigned char)str[j]]);
+                            
+                        else buffer.append(str, i, k - i);
+                        
                         i = k;
                         consumido = true;
                     }
@@ -280,9 +288,8 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
         }
     }
 
-    if (!buffer.empty()) {
+    if (!buffer.empty())
         pushToken(salida, buffer);
-    }
 }
 
 template void Tokenizador::TokenizarImpl<std::list<std::string>>(std::string_view, std::list<std::string>&) const;
