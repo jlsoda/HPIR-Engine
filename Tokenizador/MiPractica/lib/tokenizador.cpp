@@ -290,48 +290,6 @@ template void Tokenizador::TokenizarImpl<std::ostream>(std::string_view, std::os
 
 // MÉTODOS DE FICHEROS
 
-// bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
-//     // Comprobaciones
-//     struct stat info;
-//     if (stat(NomFichEntr.c_str(), &info) == 0 && S_ISDIR(info.st_mode)) {
-//         cerr << "ERROR: El archivo de entrada es un directorio: " << NomFichEntr << endl;
-//         return false;
-//     }
-//     ifstream i(NomFichEntr.c_str());
-//     if (!i) {
-//         cerr << "ERROR: No existe el archivo: " << NomFichEntr << endl;
-//         return false;
-//     }
-//     ofstream f;
-    
-//     // Buffer
-//     char bufferSalida[1024*1024];
-//     f.rdbuf()->pubsetbuf(bufferSalida, sizeof(bufferSalida));
-//     f.open(NomFichSal.c_str());
-//     if (!f) {
-//         cerr << "ERROR: No se pudo crear el archivo: " << NomFichSal << endl;
-//         return false;
-//     }
-    
-//     // Entrada
-//     /*
-//     string cadena;
-//     while (getline(i, cadena)) {
-//         if (!cadena.empty()) {
-//             TokenizarStream(cadena, f);
-//         }
-//     }
-//     */
-//     char lineaEntrada[256];
-//     while (i.getline(lineaEntrada, sizeof(lineaEntrada))) {
-//         size_t leidos = i.gcount(); 
-        
-//         if (leidos > 0)
-//             TokenizarStream(std::string_view(lineaEntrada), f);  
-//     }
-//     return true;
-// }
-
 bool Tokenizador::Tokenizar(const string& NomFichEntr, const string& NomFichSal) const {
     // Comprobar
     struct stat info;
