@@ -114,13 +114,15 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
 
     unsigned char mask;
     unsigned char c;
+    const char* str_ptr = str.data();
+    const unsigned char* mapa_ptr = tokDetail::mapaConversion.data();
 
     while (i < len) {
-        c = (unsigned char)str[i];
+        c = (unsigned char)str_ptr[i];
         mask = propiedades[c];
 
         if (likely(!(mask & ES_DELIMITADOR))) {
-            buffer.push_back(pasarAminuscSinAcentos? tokDetail::mapaConversion[c]: c);
+            buffer.push_back(pasarAminuscSinAcentos? mapa_ptr[c]: c);
             i++;
             continue;
         }
@@ -146,10 +148,10 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                         i+=2;
                         unsigned char nM;
                         while(i < len) {
-                            nM = propiedades[(unsigned char)str[i]];
+                            nM = propiedades[(unsigned char)str_ptr[i]];
                             if ((nM & ES_DELIMITADOR) && !(nM & ES_URL_SAFE)) break;
                             if (pasarAminuscSinAcentos) {
-                                buffer.push_back(tokDetail::mapaConversion[(unsigned char)str[i]]);
+                                buffer.push_back(mapa_ptr[(unsigned char)str_ptr[i]]);
                             }
                             i++;
                         }
@@ -239,7 +241,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                     if (esEmailValido) {
                         if (pasarAminuscSinAcentos)
                             for (int j = i; j < k; ++j)
-                                buffer.push_back(tokDetail::mapaConversion[(unsigned char)str[j]]);
+                                buffer.push_back(mapa_ptr[(unsigned char)str[j]]);
                             
                         else buffer.append(str, i, k - i);
                         
