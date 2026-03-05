@@ -139,7 +139,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
 
             if (esPrefijoUrl) { // se "come" todos los URL_SAFE
                 if (i + 1 < len) {
-                    unsigned char nextC = (unsigned char)str[i+1];
+                    unsigned char nextC = (unsigned char)str_ptr[i+1];
                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
                     bool nextEsUrlSafe = (propiedades[nextC] & ES_URL_SAFE);
 
@@ -167,14 +167,14 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
             // Mira si está rodeado de dígitos (atrás en el buffer y adelante)
             bool inicioNumero = buffer.empty(); 
             bool anteriorEsDigito = (!buffer.empty() && (propiedades[buffer.back()] & ES_DIGITO));
-            bool siguienteEsDigito = (i + 1 < len && (propiedades[(unsigned char)str[i+1]] & ES_DIGITO));
+            bool siguienteEsDigito = (i + 1 < len && (propiedades[(unsigned char)str_ptr[i+1]] & ES_DIGITO));
 
             if ((anteriorEsDigito && siguienteEsDigito) || (inicioNumero && siguienteEsDigito)) {
                 
                 bool esNumeroValido = true;
                 int k = i + 2;
                 while (k < len) {
-                    unsigned char look = (unsigned char)str[k];
+                    unsigned char look = (unsigned char)str_ptr[k];
                     bool esDelimN = (propiedades[look] & ES_DELIMITADOR);
                     if (esDelimN && look != '.' && look != ',') break;
                     if (!(propiedades[look] & ES_DIGITO) && look != '.' && look != ',') {
@@ -185,7 +185,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                 }
 
                 if (esNumeroValido) {
-                    while (k > i + 1 && (str[k-1] == '.' || str[k-1] == ',')) {
+                    while (k > i + 1 && (str_ptr[k-1] == '.' || str_ptr[k-1] == ',')) {
                         k--;
                     }
                     if (inicioNumero) buffer.push_back('0');
@@ -198,7 +198,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
 
         // E-MAIL
         if (!consumido && (mask & TRIGGER_EMAIL)) { 
-            if (i + 1 < len && !buffer.empty() && !(propiedades[(unsigned char)str[i+1]] & ES_DELIMITADOR)) {
+            if (i + 1 < len && !buffer.empty() && !(propiedades[(unsigned char)str_ptr[i+1]] & ES_DELIMITADOR)) {
                 
                 // Comprobar prefijo
                 bool prefijoLimpio = true;
@@ -220,7 +220,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                         unsigned char look;
                         unsigned char lookM;
                         while (k < len) {
-                            look = (unsigned char)str[k];
+                            look = (unsigned char)str_ptr[k];
                             lookM = propiedades[look];
                             if (look == '@') { esEmailValido = false; break; } 
                             
@@ -229,7 +229,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
 
                                 // debe estar rodeado
                                 if (k+1 >= len) break; // terminamos
-                                unsigned char nnC = (unsigned char)str[k+1];
+                                unsigned char nnC = (unsigned char)str_ptr[k+1];
                                 unsigned char nnM = propiedades[nnC];
                                 if (nnM & ES_DELIMITADOR) break; // no puede estar rodeado de delimitadores
                             }
@@ -241,7 +241,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
                     if (esEmailValido) {
                         if (pasarAminuscSinAcentos)
                             for (int j = i; j < k; ++j)
-                                buffer.push_back(mapa_ptr[(unsigned char)str[j]]);
+                                buffer.push_back(mapa_ptr[(unsigned char)str_ptr[j]]);
                             
                         else buffer.append(str, i, k - i);
                         
@@ -256,8 +256,8 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
         if (!consumido && (mask & TRIGGER_ACRO)) { 
             if (!buffer.empty() && i + 1 < len) { // está rodeado
                 // que sea de letras
-                if ((unsigned char)str[i+1] != '.') {
-                    unsigned char nextC = (unsigned char)str[i+1];
+                if ((unsigned char)str_ptr[i+1] != '.') {
+                    unsigned char nextC = (unsigned char)str_ptr[i+1];
                     bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
 
                     if (!nextEsDelim) buffer.push_back(c);
@@ -270,7 +270,7 @@ void Tokenizador::TokenizarImpl(string_view str, Output& salida) const {
         // MULTIPALABRA
         if (!consumido && (mask & TRIGGER_MULTI)) { 
             if (!buffer.empty() && i + 1 < len) {
-                unsigned char nextC = (unsigned char)str[i+1];
+                unsigned char nextC = (unsigned char)str_ptr[i+1];
                 bool nextEsDelim = (propiedades[nextC] & ES_DELIMITADOR);
                  
                 if (!nextEsDelim) {

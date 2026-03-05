@@ -136,7 +136,7 @@ class Tokenizador {
         mutable std::string buffer;
 
         // Bitmasks
-        unsigned char propiedades[256]; 
+        unsigned char propiedades[256];
 
         static const unsigned char ES_DELIMITADOR = 0x01;
         static const unsigned char ES_DIGITO      = 0x02;
