@@ -8,12 +8,13 @@
 
 using namespace std;
 
+// Información de un término en un documento
 class InfTermDoc { 
     friend ostream& operator<<(ostream& s, const InfTermDoc& p);
 public:
     InfTermDoc (const InfTermDoc &);
-    InfTermDoc ();      // Inicializa ft = 0
-    ~InfTermDoc ();     // Pone ft = 0 
+    InfTermDoc () {this->ft = 0;};
+    ~InfTermDoc () {this->ft = 0;}; 
     InfTermDoc & operator= (const InfTermDoc &);
 
 private:
@@ -27,12 +28,13 @@ ostream& operator<<(ostream& s, const InfTermDoc& p) {
     return s;
 }
 
+// Información de un termino en la colección
 class InformacionTermino { 
     friend ostream& operator<<(ostream& s, const InformacionTermino& p);
 public:
     InformacionTermino (const InformacionTermino &);
-    InformacionTermino ();      // Inicializa ftc = 0
-    ~InformacionTermino ();     // Pone ftc = 0 y vacía l_docs
+    InformacionTermino () {this->ftc = 0;};
+    ~InformacionTermino () {this->ftc = 0; l_docs.clear();};
     InformacionTermino & operator= (const InformacionTermino &);
 
 private:
