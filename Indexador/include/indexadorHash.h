@@ -5,6 +5,7 @@
 #include <unordered_set>
 #include "indexadorInformacion.h"
 #include "tokenizador.h"
+#include "stemmer.h"
 
 using namespace std;
 
@@ -23,20 +24,14 @@ class IndexadorHash {
 
 public:
 
-    IndexadorHash(const string& fichStopWords, const string& delimitadores, const bool& detectComp, const bool& minuscSinAcentos, const string& dirIndice, const int& tStemmer, const bool& almPosTerm) {
-        if (!extraerStopWords(fichStopWords)) return 1;
-        // incializar el tokenizador
-        this->tok = new Tokenizador(delimitadores, detectComp, minuscSinAcentos);
-        this->directorioIndice = dirIndice == "" ? "." : dirIndice;
-        this->tipoStemmer = tStemmer; // 0 = no, 1 = Porter para español, 2 = Porter para inglés
-        this->almacenarPosTerm = almPosTerm;
-    };
+    IndexadorHash(const string& fichStopWords, const string& delimitadores,
+              const bool& detectComp, const bool& minuscSinAcentos,
+              const string& dirIndice, const int& tStemmer, const bool& almPosTerm);
     
-    IndexadorHash(const string& directorioIndexacion) {
+    IndexadorHash(const string& directorioIndexacion);
         // Inicializar a partir de una indexación previa almacenada en “directorioIndexacion”
         // mediante el método “bool GuardarIndexacion()”.
         // En caso que no exista el directorio o que no contenga los datos de la indexación se tratará la excepción correspondiente
-    };
     
     IndexadorHash(const IndexadorHash&);
 
@@ -48,36 +43,11 @@ public:
     
     bool IndexarDirectorio(const string& dirAIndexar);
     
-    bool GuardarIndexacion() const {
-        // Se guardará en disco duro (directorio contenido en la variable
-privada “directorioIndice”) la indexación actualmente en memoria
-(incluidos todos los parámetros de la parte privada, incluida la
-indexación de la pregunta). La forma de almacenamiento la determinará el
-alumno. El objetivo es que esta indexación se pueda recuperar
-posteriormente mediante el constructor “IndexadorHash(const string&
-directorioIndexacion)”.
-Por ejemplo, supongamos que se ejecuta esta secuencia de comandos:
-“IndexadorHash a(“./fichStopWords.txt”, “[ ,.”,“./dirIndexPrueba”, 0, false);
-a.Indexar(“./fichConDocsAIndexar.txt”);
-a.GuardarIndexacion();”,
-entonces mediante el comando: “IndexadorHash b(“./dirIndexPrueba”);”
-se recuperará la indexación realizada en la secuencia anterior, cargándola en “b”
-// Devuelve falso si no finaliza la operación (p.ej. por falta de
-memoria, o el nombre del directorio contenido en “directorioIndice” no
-es correcto), mostrando el mensaje de error correspondiente, vaciando
-los ficheros generados.
-// En caso que no existiese el directorio directorioIndice, habría que
-crearlo previamente
-    };
+    bool GuardarIndexacion() const;
     
     bool RecuperarIndexacion (const string& directorioIndexacion);
 
-    void ImprimirIndexacion() const {
-        cout << "Terminos indexados: " << endl;
-        // A continuacion aparecera un listado del contenido del campo privado "indice"...
-        cout << "Documentos indexados: " << endl;
-        // A continuacion aparecera un listado del contenido del campo privado "indiceDocs"...
-    }
+    void ImprimirIndexacion() const;
 
     bool IndexarPregunta(const string& preg);
     
@@ -87,16 +57,9 @@ crearlo previamente
 
     bool DevuelvePregunta(InformacionPregunta& inf) const; 
 
-    void ImprimirIndexacionPregunta() {
-        cout << "Pregunta indexada: " << pregunta << endl;
-        cout << "Terminos indexados en la pregunta: " << endl;
-        cout << "Informacion de la pregunta: " << infPregunta << endl;
-    }
+    void ImprimirIndexacionPregunta();
 
-    void ImprimirPregunta() {
-        cout << "Pregunta indexada: " << pregunta << endl;
-        cout << "Informacion de la pregunta: " << infPregunta << endl;
-    }
+    void ImprimirPregunta();
 
     bool Devuelve(const string& word, InformacionTermino& inf) const; 
 
@@ -173,7 +136,8 @@ private:
             return true;
         }
 
-        cerr << "Error al intentar abrir el archivo de las stop words."
+        cerr << "Error al intentar abrir el archivo de las stop words.";
         return false;
     }
+    void indexarFichero(const string& ruta, stemmerPorter& stem);
 };

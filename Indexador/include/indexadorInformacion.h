@@ -8,9 +8,10 @@ using namespace std;
 
 // Información de un término en un documento
 class InfTermDoc { 
+    friend class IndexadorHash;
     friend ostream& operator<<(ostream& s, const InfTermDoc& p);
     public:
-        InfTermDoc (const InfTermDoc & itd): fi(itd.ft), posTerm(itd.posTerm) {};
+        InfTermDoc (const InfTermDoc & itd): ft(itd.ft), posTerm(itd.posTerm) {};
         InfTermDoc () {this->ft = 0;};
         ~InfTermDoc () {this->ft = 0;}; 
         InfTermDoc & operator= (const InfTermDoc & itd) {
@@ -26,7 +27,7 @@ class InfTermDoc {
         list<int> posTerm;  
 };
 
-ostream& operator<<(ostream& s, const InfTermDoc& p) {
+inline ostream& operator<<(ostream& s, const InfTermDoc& p) {
     s << "ft: " << p.ft;
     for (auto it = p.posTerm.begin(); it != p.posTerm.end(); it++) s << "\t" << *it;
     return s;
@@ -34,6 +35,7 @@ ostream& operator<<(ostream& s, const InfTermDoc& p) {
 
 // Información de un termino en la colección
 class InformacionTermino { 
+    friend class IndexadorHash;
     friend ostream& operator<<(ostream& s, const InformacionTermino& p);
     public:
         InformacionTermino (const InformacionTermino &iF): ftc(iF.ftc), l_docs(iF.l_docs) {};
@@ -52,9 +54,9 @@ class InformacionTermino {
         unordered_map<int, InfTermDoc> l_docs; 
 };
 
-ostream& operator<<(ostream& s, const InformacionTermino& p) {
+inline ostream& operator<<(ostream& s, const InformacionTermino& p) {
     s << "Frecuencia total: " << p.ftc << "\tfd: " << p.l_docs.size();
-    for (auto it = p.l_docs.begin(); it != p.l_docs.end(); it++) s << "\t" << *it;
+    for (auto it = p.l_docs.begin(); it != p.l_docs.end(); it++) s << "\t" << it->first << "\t" << it->second;
     return s;
 }
 
@@ -64,13 +66,14 @@ struct Fecha {
 };
 
 // Clase que representa la información de un documento, se inicializa vacía y luego se rellena como si fuese un formulario
-class InfDoc { 
+class InfDoc {
+    friend class IndexadorHash; 
     friend ostream& operator<<(ostream& s, const InfDoc& p);
     public:
         InfDoc (const InfDoc & iD) : idDoc(iD.idDoc), numPal(iD.numPal), numPalSinParada(iD.numPalSinParada), numPalDiferentes(iD.numPalDiferentes), tamBytes(iD.tamBytes), fechaModificacion(iD.fechaModificacion) {};
         InfDoc (): idDoc(0), numPal(0), numPalSinParada(0), numPalDiferentes(0), tamBytes(0), fechaModificacion() {};
-        ~InfDoc ();
-        InfDoc & operator= (const InfDoc &) iD {
+        ~InfDoc () {};
+        InfDoc & operator= (const InfDoc & iD) {
             if (this != &iD) {
                 this->idDoc = iD.idDoc;
                 this->numPal = iD.numPal;
@@ -91,17 +94,18 @@ class InfDoc {
         Fecha fechaModificacion;
 };
 
-ostream& operator<<(ostream& s, const InfDoc& p) {
+inline ostream& operator<<(ostream& s, const InfDoc& p) {
     s << "idDoc: " << p.idDoc << "\tnumPal: " << p.numPal << "\tnumPalSinParada: " << p.numPalSinParada << "\tnumPalDiferentes: " << p.numPalDiferentes << "\ttamBytes: " << p.tamBytes;
     return s;
 }
 
-class InfColeccionDocs { 
+class InfColeccionDocs {
+    friend class IndexadorHash;
     friend ostream& operator<<(ostream& s, const InfColeccionDocs& p);
     public:
         InfColeccionDocs (const InfColeccionDocs & ifc) : numDocs(ifc.numDocs), numTotalPal(ifc.numTotalPal), numTotalPalSinParada(ifc.numTotalPalSinParada), numTotalPalDiferentes(ifc.numTotalPalDiferentes), tamBytes(ifc.tamBytes) {};
         InfColeccionDocs () : numDocs(0), numTotalPal(0), numTotalPalSinParada(0), numTotalPalDiferentes(0), tamBytes(0) {};
-        ~InfColeccionDocs ();
+        ~InfColeccionDocs () {};
         InfColeccionDocs & operator= (const InfColeccionDocs & ifc) {
             if (this != &ifc) {
                 this->numDocs = ifc.numDocs;
@@ -121,17 +125,18 @@ class InfColeccionDocs {
         int tamBytes;
 };
 
-ostream& operator<<(ostream& s, const InfColeccionDocs& p) {
+inline ostream& operator<<(ostream& s, const InfColeccionDocs& p) {
     s << "numDocs: " << p.numDocs << "\tnumTotalPal: " << p.numTotalPal << "\tnumTotalPalSinParada: " << p.numTotalPalSinParada << "\tnumTotalPalDiferentes: " << p.numTotalPalDiferentes << "\ttamBytes: " << p.tamBytes;
     return s;
 }
 
-class InformacionTerminoPregunta { 
+class InformacionTerminoPregunta {
+    friend class IndexadorHash;
     friend ostream& operator<<(ostream& s, const InformacionTerminoPregunta& p);
     public:
         InformacionTerminoPregunta (const InformacionTerminoPregunta & itp) : ft(itp.ft), posTerm(itp.posTerm) {};
-        InformacionTerminoPregunta ();
-        ~InformacionTerminoPregunta ();
+        InformacionTerminoPregunta () {};
+        ~InformacionTerminoPregunta () {};
         InformacionTerminoPregunta & operator= (const InformacionTerminoPregunta & itp) {
             if (this != &itp) {
                 this->ft = itp.ft;
@@ -145,18 +150,19 @@ class InformacionTerminoPregunta {
         list<int> posTerm;  
 };
 
-ostream& operator<<(ostream& s, const InformacionTerminoPregunta& p) {
+inline ostream& operator<<(ostream& s, const InformacionTerminoPregunta& p) {
     s << "ft: " << p.ft;
     for (auto it = p.posTerm.begin(); it != p.posTerm.end(); it++) s << "\t" << *it;
     return s;
 }
 
 class InformacionPregunta {
+    friend class IndexadorHash;
     friend ostream& operator<<(ostream& s, const InformacionPregunta& p);
     public:
         InformacionPregunta (const InformacionPregunta &iP): numTotalPal(iP.numTotalPal), numTotalPalSinParada(iP.numTotalPalSinParada), numTotalPalDiferentes(iP.numTotalPalDiferentes) {};
         InformacionPregunta () : numTotalPal(0), numTotalPalSinParada(0), numTotalPalDiferentes(0) {};
-        ~InformacionPregunta ();
+        ~InformacionPregunta () {};
         InformacionPregunta & operator= (const InformacionPregunta & iP) {
             if (this != &iP) {
                 this->numTotalPal = iP.numTotalPal;
@@ -172,7 +178,7 @@ class InformacionPregunta {
         int numTotalPalDiferentes;  
 };
 
-ostream& operator<<(ostream& s, const InformacionPregunta& p) {
+inline ostream& operator<<(ostream& s, const InformacionPregunta& p) {
     s << "numTotalPal: " << p.numTotalPal << "\tnumTotalPalSinParada: "<< p.numTotalPalSinParada << "\tnumTotalPalDiferentes: " << p.numTotalPalDiferentes;
     return s;
 }

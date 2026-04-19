@@ -99,8 +99,8 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
 
 // getters
 string Tokenizador::DelimitadoresPalabra() const { return delimiters; }
-bool Tokenizador::CasosEspeciales() { return casosEspeciales; }
-bool Tokenizador::PasarAminuscSinAcentos() { return pasarAminuscSinAcentos; }
+bool Tokenizador::CasosEspeciales() const { return casosEspeciales; }
+bool Tokenizador::PasarAminuscSinAcentos() const { return pasarAminuscSinAcentos; }
 
 // otros
 void Tokenizador::AnyadirDelimitadoresPalabra(const string& nuevoDelimiters) {DelimitadoresPalabra(this->delimiters + nuevoDelimiters);}
