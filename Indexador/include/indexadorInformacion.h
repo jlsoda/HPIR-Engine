@@ -1,6 +1,7 @@
 #include <iostream>
 #include <unordered_map>
 #include <list>
+#pragma once
 
 // #include <chrono> o #include <ctime>
 
@@ -12,7 +13,7 @@ class InfTermDoc {
     friend ostream& operator<<(ostream& s, const InfTermDoc& p);
     public:
         InfTermDoc (const InfTermDoc & itd): ft(itd.ft), posTerm(itd.posTerm) {};
-        InfTermDoc () {this->ft = 0;};
+        InfTermDoc() : ft(0) {};
         ~InfTermDoc () {this->ft = 0;}; 
         InfTermDoc & operator= (const InfTermDoc & itd) {
             if (this != &itd) {
@@ -56,7 +57,8 @@ class InformacionTermino {
 
 inline ostream& operator<<(ostream& s, const InformacionTermino& p) {
     s << "Frecuencia total: " << p.ftc << "\tfd: " << p.l_docs.size();
-    for (auto it = p.l_docs.begin(); it != p.l_docs.end(); it++) s << "\t" << it->first << "\t" << it->second;
+    for (auto it = p.l_docs.begin(); it != p.l_docs.end(); it++)
+        s << "\tId.Doc: " << it->first << "\t" << it->second;
     return s;
 }
 
@@ -135,7 +137,7 @@ class InformacionTerminoPregunta {
     friend ostream& operator<<(ostream& s, const InformacionTerminoPregunta& p);
     public:
         InformacionTerminoPregunta (const InformacionTerminoPregunta & itp) : ft(itp.ft), posTerm(itp.posTerm) {};
-        InformacionTerminoPregunta () {};
+        InformacionTerminoPregunta() : ft(0) {};
         ~InformacionTerminoPregunta () {};
         InformacionTerminoPregunta & operator= (const InformacionTerminoPregunta & itp) {
             if (this != &itp) {

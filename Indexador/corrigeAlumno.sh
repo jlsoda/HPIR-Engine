@@ -23,14 +23,14 @@ MAKE1=makefile
 # Fichero que contiene el main en el makefile
 MAIN=main.cpp
 # Nombre del ejecutable en el makefile
-EJE=practica1
+EJE=indexador
 #################################################
 
 # Directorio raiz
 CASA=.
 
 # Directorio ficheros de prueba
-DIROK1=./src
+DIROK1=./tads
 
 MAKE2=$MAKE1
 MAKEDIR=$CASA

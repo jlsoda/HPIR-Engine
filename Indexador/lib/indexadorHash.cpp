@@ -145,7 +145,7 @@ void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
     fDoc.close();
 
     InfDoc infDoc;
-    infDoc.idDoc             = (int)indiceDocs.size();   // ID secuencial
+    infDoc.idDoc             = (int)indiceDocs.size() + 1;   // ID secuencial
     infDoc.tamBytes          = (int)contenido.size();
     infDoc.fechaModificacion = obtenerFecha(rutaDoc);
 
@@ -160,10 +160,10 @@ void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
     for (auto& tk : tokens) {
         // Optimización (doc4): mover el string en lugar de copiarlo
         string termino = move(tk);
-        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
-
         infDoc.numPal++;
         if (stopWords.count(termino)) { pos++; continue; }
+        
+        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
 
         infDoc.numPalSinParada++;
         distintos.insert(termino);
@@ -215,7 +215,6 @@ bool IndexadorHash::Indexar(const string& ficheroDocumentos) {
 
 bool IndexadorHash::IndexarDirectorio(const string& dirAIndexar) {
     if (!fs::exists(dirAIndexar) || !fs::is_directory(dirAIndexar)) {
-        cerr << "Error: directorio inválido: " << dirAIndexar << endl;
         return false;
     }
     stemmerPorter stem;
@@ -243,10 +242,10 @@ bool IndexadorHash::IndexarPregunta(const string& preg) {
 
     for (auto& tk : tokens) {
         string termino = move(tk);
-        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
 
         infPregunta.numTotalPal++;
         if (stopWords.count(termino)) { pos++; continue; }
+        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
 
         infPregunta.numTotalPalSinParada++;
         distintos.insert(termino);
@@ -405,10 +404,7 @@ void IndexadorHash::ListarDocs() const {
 
 bool IndexadorHash::ListarDocs(const string& nomDoc) const {
     auto it = indiceDocs.find(nomDoc);
-    if (it == indiceDocs.end()) {
-        cerr << "Documento no indexado: " << nomDoc << endl;
-        return false;
-    }
+    if (it == indiceDocs.end()) return false;
     cout << it->first << "\t" << it->second << "\n";
     return true;
 }
