@@ -120,6 +120,7 @@ private:
     unordered_map<string, InformacionTerminoPregunta> indicePregunta;    
     InformacionPregunta infPregunta;    
     unordered_set<string> stopWords;
+    vector<string> stopWordsInit;
     string ficheroStopWords;
     Tokenizador tok;    
     string directorioIndice;
@@ -131,7 +132,11 @@ private:
         ifstream fstopWords(ficheroStopWords);
         string linea;
         if (fstopWords.is_open()){
-            while(getline(fstopWords, linea)) this->stopWords.insert(linea);
+            while(getline(fstopWords, linea)){
+
+                this->stopWords.insert(linea);
+                this->stopWordsInit.push_back(linea);
+            }
             fstopWords.close();
             return true;
         }

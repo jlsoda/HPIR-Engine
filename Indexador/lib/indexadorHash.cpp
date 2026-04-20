@@ -90,6 +90,7 @@ IndexadorHash::IndexadorHash(const string& fichStopWords, const string& delimita
         }
         stopWords = move(swStemmed);
     }
+    
 }
 
 IndexadorHash::IndexadorHash(const string& directorioIndexacion) {
@@ -266,7 +267,14 @@ bool IndexadorHash::DevuelvePregunta(string& preg) const {
 }
 
 bool IndexadorHash::DevuelvePregunta(const string& word, InformacionTerminoPregunta& inf) const {
-    auto it = indicePregunta.find(word);
+    string wordNorm = word;
+    if (tok.PasarAminuscSinAcentos()) {
+        list<string> tokens;
+        tok.Tokenizar(word, tokens);
+        if (tokens.empty()) return false;
+        wordNorm = tokens.front();
+    }
+    auto it = indicePregunta.find(wordNorm);
     if (it == indicePregunta.end()) return false;
     inf = it->second;
     return true;
@@ -282,7 +290,14 @@ bool IndexadorHash::DevuelvePregunta(InformacionPregunta& inf) const {
 // ─────────────────────────────────────────────────────────────────────────────
 
 bool IndexadorHash::Devuelve(const string& word, InformacionTermino& inf) const {
-    auto it = indice.find(word);
+    string wordNorm = word;
+    if (tok.PasarAminuscSinAcentos()) {
+        list<string> tokens;
+        tok.Tokenizar(word, tokens);
+        if (tokens.empty()) return false;
+        wordNorm = tokens.front();
+    }
+    auto it = indice.find(wordNorm);
     if (it == indice.end()) return false;
     inf = it->second;
     return true;
@@ -366,7 +381,7 @@ string IndexadorHash::DevolverDirIndice()        const { return directorioIndice
 int    IndexadorHash::DevolverTipoStemming()     const { return tipoStemmer; }
 
 void IndexadorHash::ListarPalParada() const {
-    for (const auto& sw : stopWords) cout << sw << "\n";
+    for (const auto& sw : stopWordsInit) cout << sw << "\n";
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -69,6 +69,17 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
     for (int i = '0'; i <= '9'; ++i) propiedades[i] |= ES_DIGITO;
     propiedades['\n'] |= ES_DELIMITADOR;
     propiedades['\r'] |= ES_DELIMITADOR;
+    
+    // VARÍAN
+    this->delimiters.clear();
+    this->delimiters.reserve(copiaDelimitadores.length());
+    
+    for (unsigned char c : copiaDelimitadores) {
+        if (!(propiedades[c] & ES_DELIMITADOR)) {
+            propiedades[c] |= ES_DELIMITADOR;
+            this->delimiters += (char)c;
+        }
+    }
 
     if (casosEspeciales) {
         propiedades[' '] |= ES_DELIMITADOR;
@@ -83,17 +94,6 @@ void Tokenizador::DelimitadoresPalabra(const string& nuevoDelimiters) {
         propiedades['.'] |= (TRIGGER_ACRO | TRIGGER_NUM);
         propiedades[','] |= TRIGGER_NUM;
         propiedades['-'] |= TRIGGER_MULTI;
-    }
-
-    // VARÍAN
-    this->delimiters.clear();
-    this->delimiters.reserve(copiaDelimitadores.length());
-
-    for (unsigned char c : copiaDelimitadores) {
-        if (!(propiedades[c] & ES_DELIMITADOR)) {
-            propiedades[c] |= ES_DELIMITADOR;
-            this->delimiters += (char)c;
-        }
     }
 }
 
