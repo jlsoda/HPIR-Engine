@@ -125,7 +125,7 @@ private:
     bool almacenarPosTerm;
 
     bool  extraerStopWords(string ficheroStopWords) {
-        // se pude optimizar tanto el prereservar en el string como en unordered_map
+        
         ifstream fstopWords(ficheroStopWords);
         string linea;
         if (fstopWords.is_open()){

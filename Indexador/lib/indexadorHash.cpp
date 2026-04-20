@@ -441,21 +441,27 @@ void IndexadorHash::ImprimirIndexacion() const {
     ListarDocs();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  PERSISTENCIA BINARIA  (GuardarIndexacion / RecuperarIndexacion)
+//    _____                     _                  __                                                
+//  / ____|                   | |                / /                                                
+// | |  __ _   _  __ _ _ __ __| | __ _ _ __     / /   _ __ ___  ___ _   _ _ __   ___ _ __ __ _ _ __ 
+// | | |_ | | | |/ _` | '__/ _` |/ _` | '__|   / /   | '__/ _ \/ __| | | | '_ \ / _ \ '__/ _` | '__|
+// | |__| | |_| | (_| | | | (_| | (_| | |     / /    | | |  __/ (__| |_| | |_) |  __/ | | (_| | |   
+//  \_____|\__,_|\__,_|_|  \__,_|\__,_|_|    /_/     |_|  \___|\___|\__,_| .__/ \___|_|  \__,_|_|   
+//                                                                       | |                        
+//                                                                       |_|                        
+//  Formato del índice en el archivo binario (indice.bin):
 //
-//  Formato del fichero "indice.bin":
-//    [header]  ficheroStopWords · directorioIndice · tipoStemmer ·
-//              almacenarPosTerm · delimitadores · casosEspeciales ·
+//    - header: ficheroStopWords , directorioIndice , tipoStemmer ,
+//              almacenarPosTerm , delimitadores , casosEspeciales ,
 //              pasarAminuscSinAcentos
-//    [stops]   N  · sw₀ · sw₁ · …
-//    [indice]  N  · (term · ftc · M · (docId · ft · P · pos₀…)…)…
-//    [docs]    N  · (ruta · idDoc · numPal · numPalSinParada ·
-//                    numPalDiferentes · tamBytes · Fecha)…
-//    [colec]   numDocs · numTotalPal · numTotalPalSinParada ·
-//              numTotalPalDiferentes · tamBytes
-//    [preg]    pregunta · infPregunta ·
-//              Np · (term · ft · P · pos₀…)…
+//    - stopW:  N , sw0 , sw1 , …
+//    - índice: N , (term , ftc , M , (docId , ft , P , pos0…)…)…
+//    - docs:   N , (ruta , idDoc , numPal , numPalSinParada ,
+//                    numPalDiferentes , tamBytes , Fecha)…
+//    - colec:  numDocs , numTotalPal , numTotalPalSinParada ,
+//              numTotalPalDiferentes , tamBytes
+//    - preg:    pregunta , infPregunta , Np , (term , ft , P , pos0…)…
+//
 // ─────────────────────────────────────────────────────────────────────────────
 
 bool IndexadorHash::GuardarIndexacion() const {
@@ -468,7 +474,7 @@ bool IndexadorHash::GuardarIndexacion() const {
             return false;
         }
     }
-
+    // Abrir índice
     string ruta = directorioIndice + "/indice.bin";
     ofstream o(ruta, ios::binary | ios::trunc);
     if (!o.is_open()) {
@@ -476,7 +482,7 @@ bool IndexadorHash::GuardarIndexacion() const {
         return false;
     }
 
-    // ── Header ──
+    // Header
     wStr(o, ficheroStopWords);
     wStr(o, directorioIndice);
     wPOD(o, tipoStemmer);
@@ -486,11 +492,11 @@ bool IndexadorHash::GuardarIndexacion() const {
     bool pma = const_cast<Tokenizador&>(tok).PasarAminuscSinAcentos();
     wPOD(o, ce); wPOD(o, pma);
 
-    // ── Stop words ──
+    // Stop words
     wPOD<uint32_t>(o, (uint32_t)stopWords.size());
     for (const auto& sw : stopWords) wStr(o, sw);
 
-    // ── Índice principal ──
+    // Índice principal
     wPOD<uint32_t>(o, (uint32_t)indice.size());
     for (const auto& [term, infT] : indice) {
         wStr(o, term);
@@ -504,7 +510,7 @@ bool IndexadorHash::GuardarIndexacion() const {
         }
     }
 
-    // ── indiceDocs ──
+    // indiceDocs
     wPOD<uint32_t>(o, (uint32_t)indiceDocs.size());
     for (const auto& [ruta_doc, inf] : indiceDocs) {
         wStr(o, ruta_doc);
@@ -516,14 +522,14 @@ bool IndexadorHash::GuardarIndexacion() const {
         wPOD(o, inf.fechaModificacion);    // Fecha es un POD puro → volcado directo
     }
 
-    // ── InfColeccionDocs ──
+    // InfColeccionDocs
     wPOD(o, informacionColeccionDocs.numDocs);
     wPOD(o, informacionColeccionDocs.numTotalPal);
     wPOD(o, informacionColeccionDocs.numTotalPalSinParada);
     wPOD(o, informacionColeccionDocs.numTotalPalDiferentes);
     wPOD(o, informacionColeccionDocs.tamBytes);
 
-    // ── Pregunta ──
+    // Pregunta
     wStr(o, pregunta);
     wPOD(o, infPregunta.numTotalPal);
     wPOD(o, infPregunta.numTotalPalSinParada);
@@ -547,7 +553,7 @@ bool IndexadorHash::RecuperarIndexacion(const string& dir) {
         return false;
     }
 
-    // ── Header ──
+    // Header
     ficheroStopWords = rStr(i);
     directorioIndice = rStr(i);
     tipoStemmer      = rPOD<int>(i);
@@ -557,12 +563,12 @@ bool IndexadorHash::RecuperarIndexacion(const string& dir) {
     bool pma         = rPOD<bool>(i);
     tok = Tokenizador(delims, ce, pma);
 
-    // ── Stop words ──
+    // Stop words
     uint32_t nsw = rPOD<uint32_t>(i);
     stopWords.clear(); stopWords.reserve(nsw);
     for (uint32_t k = 0; k < nsw; ++k) stopWords.insert(rStr(i));
 
-    // ── Índice principal ──
+    // Índice principal
     uint32_t nTerms = rPOD<uint32_t>(i);
     indice.clear(); indice.reserve(nTerms);
     for (uint32_t k = 0; k < nTerms; ++k) {
@@ -582,7 +588,7 @@ bool IndexadorHash::RecuperarIndexacion(const string& dir) {
         indice.emplace(move(term), move(infT));
     }
 
-    // ── indiceDocs ──
+    // indiceDocs
     uint32_t nDocs = rPOD<uint32_t>(i);
     indiceDocs.clear(); indiceDocs.reserve(nDocs);
     for (uint32_t k = 0; k < nDocs; ++k) {
@@ -597,14 +603,14 @@ bool IndexadorHash::RecuperarIndexacion(const string& dir) {
         indiceDocs.emplace(move(ruta_doc), move(inf));
     }
 
-    // ── InfColeccionDocs ──
+    // InfColeccionDocs
     informacionColeccionDocs.numDocs                  = rPOD<int>(i);
     informacionColeccionDocs.numTotalPal              = rPOD<int>(i);
     informacionColeccionDocs.numTotalPalSinParada     = rPOD<int>(i);
     informacionColeccionDocs.numTotalPalDiferentes    = rPOD<int>(i);
     informacionColeccionDocs.tamBytes                 = rPOD<int>(i);
 
-    // ── Pregunta ──
+    // Pregunta
     pregunta = rStr(i);
     infPregunta.numTotalPal            = rPOD<int>(i);
     infPregunta.numTotalPalSinParada   = rPOD<int>(i);
