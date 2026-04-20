@@ -1,6 +1,6 @@
 #include <iostream>
 #include <unordered_map>
-#include <list>
+#include <vector>
 #pragma once
 
 // #include <chrono> o #include <ctime>
@@ -25,7 +25,7 @@ class InfTermDoc {
 
     private:
         int ft; // Frecuencia del término en el documento
-        list<int> posTerm;  
+        vector<int> posTerm;  
 };
 
 inline ostream& operator<<(ostream& s, const InfTermDoc& p) {
@@ -149,7 +149,7 @@ class InformacionTerminoPregunta {
 
     private:
         int ft; 
-        list<int> posTerm;  
+        vector<int> posTerm;  
 };
 
 inline ostream& operator<<(ostream& s, const InformacionTerminoPregunta& p) {
