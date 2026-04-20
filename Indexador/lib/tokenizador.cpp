@@ -393,9 +393,8 @@ bool Tokenizador::TokenizarDirectorio(const string& dirAIndexar) const {
         // Comparamos usando la función de C (strcmp) que es rapidísima
         if (strcmp(nombre, ".") == 0 || strcmp(nombre, "..") == 0) continue;
         
-        // 2. Aquí está la magia: 
         rutaCompleta.resize(longitudBase); // Cortamos el string hasta la barra '/' (borrando el archivo anterior)
-        rutaCompleta.append(nombre); // Añadimos el nuevo nombre (reutilizando la memoria que el string ya tiene reservada)
+        rutaCompleta.append(nombre); // Añadir el nuevo nombre reutilizando la memoria que el string ya tiene reservada
         
         struct stat info;
         if (stat(rutaCompleta.c_str(), &info) != 0) continue;

@@ -28,12 +28,9 @@ public:
               const bool& detectComp, const bool& minuscSinAcentos,
               const string& dirIndice, const int& tStemmer, const bool& almPosTerm);
     
-    IndexadorHash(const string& directorioIndexacion);
-        // Inicializar a partir de una indexación previa almacenada en “directorioIndexacion”
-        // mediante el método “bool GuardarIndexacion()”.
-        // En caso que no exista el directorio o que no contenga los datos de la indexación se tratará la excepción correspondiente
+    IndexadorHash(const string& directorioIndexacion); // carga indexación, si no hay -> cerr
     
-    IndexadorHash(const IndexadorHash&);
+    IndexadorHash(const IndexadorHash&); // constructor de copia
 
     ~IndexadorHash();
 
@@ -133,9 +130,8 @@ private:
         string linea;
         if (fstopWords.is_open()){
             while(getline(fstopWords, linea)){
-
                 this->stopWords.insert(linea);
-                this->stopWordsInit.push_back(linea);
+                this->stopWordsInit.push_back(std::move(linea));
             }
             fstopWords.close();
             return true;

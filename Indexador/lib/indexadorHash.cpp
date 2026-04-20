@@ -12,10 +12,15 @@
 
 namespace fs = std::filesystem;
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  HELPERS BINARIOS  (serialización zero-copy)
-// ─────────────────────────────────────────────────────────────────────────────
+//                    _     _                
+//     /\            | |   (_)               
+//    /  \   _ __ ___| |__  ___   _____  ___ 
+//   / /\ \ | '__/ __| '_ \| \ \ / / _ \/ __|
+//  / ____ \| | | (__| | | | |\ V / (_) \__ \
+// /_/    \_\_|  \___|_| |_|_| \_/ \___/|___/
+//______________________________________________________________
 
+// Funciones para guardar y leer datos (Plain Old Data o strings)
 static void wStr(ofstream& o, const string& s) {
     uint32_t n = (uint32_t)s.size();
     o.write(reinterpret_cast<const char*>(&n), sizeof n);
@@ -33,18 +38,15 @@ template<class T> static T rPOD(ifstream& i) {
     T v; i.read(reinterpret_cast<char*>(&v), sizeof(T)); return v;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  HELPER: fecha de modificación de un fichero
-// ─────────────────────────────────────────────────────────────────────────────
-
 static Fecha obtenerFecha(const string& ruta) {
+    // Obtiene la última fecha de modificación de un archivo
     Fecha f;
-    struct stat st{};
-    if (stat(ruta.c_str(), &st) != 0) return f;
-    tm* t = localtime(&st.st_mtime);
+    struct stat metadatos{};
+    if (stat(ruta.c_str(), &metadatos) != 0) return f; // no existe o no hay permisos -> fecha vacía
+    tm* t = localtime(&metadatos.st_mtime);
     if (!t) return f;
     f.dia     = t->tm_mday;
-    f.mes     = t->tm_mon + 1;
+    f.mes     = t->tm_mon + 1;      // ajustes por como es la estructura tm y el tiempo Unix
     f.anyo    = t->tm_year + 1900;
     f.hora    = t->tm_hour;
     f.minuto  = t->tm_min;
@@ -52,9 +54,15 @@ static Fecha obtenerFecha(const string& ruta) {
     return f;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  CONSTRUCTORES / DESTRUCTOR / OPERATOR=
-// ─────────────────────────────────────────────────────────────────────────────
+
+//   _____                 __   _         __  _                   _                                        
+//  / ____|               / /  | |        \ \| |                 | |                                ______ 
+// | |     ___  _ __  ___| | __| | ___  ___| | |_ _ __ _   _  ___| |_ ___  _ __ ___  ___     ___   |______|
+// | |    / _ \| '_ \/ __| |/ _` |/ _ \/ __| | __| '__| | | |/ __| __/ _ \| '__/ _ \/ __|   / _ \   ______ 
+// | |___| (_) | | | \__ \ | (_| |  __/\__ \ | |_| |  | |_| | (__| || (_) | | |  __/\__ \  |  __/  |______|
+//  \_____\___/|_| |_|___/ |\__,_|\___||___/ |\__|_|   \__,_|\___|\__\___/|_|  \___||___/   \___|          
+//                        \_\             /_/                                                              
+//_____________________________________________________________________________________________________________
 
 IndexadorHash::IndexadorHash(const string& fichStopWords, const string& delimitadores,
                              const bool& detectComp, const bool& minuscSinAcentos,
@@ -69,13 +77,12 @@ ficheroStopWords(fichStopWords)
     if (!extraerStopWords(fichStopWords))
         cerr << "AVISO: sin stop words (continuando sin ellas)." << endl;
 
-    // Optimización (doc4): pre-stemmear las stop words una sola vez aquí,
-    // así el bucle de indexación solo hace una búsqueda directa.
+    // Pre-streamming de las stopwords una sola vez
     if (tipoStemmer != 0 && !stopWords.empty()) {
         stemmerPorter stem;
         unordered_set<string> swStemmed;
         swStemmed.reserve(stopWords.size());
-        for (auto sw : stopWords) {           // copia intencionada: la modificamos
+        for (auto sw : stopWords) {  // no hay & porque no la modificamos directamente si no se rompen los hashes
             stem.stemmer(sw, tipoStemmer);
             swStemmed.insert(move(sw));
         }
@@ -99,9 +106,7 @@ ficheroStopWords(o.ficheroStopWords), tok(o.tok),
 directorioIndice(o.directorioIndice),
 tipoStemmer(o.tipoStemmer), almacenarPosTerm(o.almacenarPosTerm)
 {}
-
 IndexadorHash::~IndexadorHash() {}
-
 IndexadorHash& IndexadorHash::operator=(const IndexadorHash& o) {
     if (this != &o) {
         indice                   = o.indice;
@@ -120,48 +125,59 @@ IndexadorHash& IndexadorHash::operator=(const IndexadorHash& o) {
     return *this;
 }
 
+
+//  _____           _                     _   __        
+// |_   _|         | |                   (_) /_/        
+//   | |  _ __   __| | _____  ____ _  ___ _  ___  _ __  
+//   | | | '_ \ / _` |/ _ \ \/ / _` |/ __| |/ _ \| '_ \ 
+//  _| |_| | | | (_| |  __/>  < (_| | (__| | (_) | | | |
+// |_____|_| |_|\__,_|\___/_/\_\__,_|\___|_|\___/|_| |_|
+//
+// Reutilizado por Indexar e IndexarDirectorio para evitar duplicar lógica
 // ─────────────────────────────────────────────────────────────────────────────
-//  HELPER PRIVADO: indexar un único fichero
-//  (reutilizado por Indexar e IndexarDirectorio para evitar duplicar lógica)
-// ─────────────────────────────────────────────────────────────────────────────
+
+// Ficheros
 
 void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
-    if (indiceDocs.count(rutaDoc)) return;   // ya indexado → ignorar
+    if (indiceDocs.count(rutaDoc)) return;   // ya indexado -> ignorar
 
+    // Extraer el contenido del archivo
     ifstream fDoc(rutaDoc);
     if (!fDoc.is_open()) {
         cerr << "Aviso: no se puede abrir: " << rutaDoc << endl;
         return;
     }
     string contenido((istreambuf_iterator<char>(fDoc)), istreambuf_iterator<char>());
+    // El iterador Lector va leyendo y comparándose con el vacío.
+    // Llega al final físico del archivo y recibe EOF que sí resulta igual al iterador vacío entonces para.
     fDoc.close();
 
+    // Rellenar iformación del documento
     InfDoc infDoc;
-    infDoc.idDoc             = (int)indiceDocs.size() + 1;   // ID secuencial
+    infDoc.idDoc             = (int)indiceDocs.size() + 1;
     infDoc.tamBytes          = (int)contenido.size();
     infDoc.fechaModificacion = obtenerFecha(rutaDoc);
 
+    // Tokenizar
     list<string> tokens;
     tok.Tokenizar(contenido, tokens);
-
-    // Optimización (doc4): reservar capacidad estimada para evitar rehashing
     unordered_set<string> distintos;
-    distintos.reserve(tokens.size() / 2);
+    distintos.reserve(tokens.size() / 2); // Prereservar (entre stopwords y repetidas ponemos la mitad por ejemplo)
     int pos = 0;
 
+    // Indexar per se
     for (auto& tk : tokens) {
-        // Optimización (doc4): mover el string en lugar de copiarlo
+
         string termino = move(tk);
         infDoc.numPal++;
-        if (stopWords.count(termino)) { pos++; continue; }
+        if (stopWords.count(termino)) { pos++; continue; } // si es stopword saltamos
 
-        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
+        if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer); // stemming
 
         infDoc.numPalSinParada++;
-        distintos.insert(termino);
+        distintos.insert(termino); // no duplicados
 
-        // Optimización (doc4): operator[] crea la entrada si no existe (O(1) amortizado);
-        // no hace falta buscar dos veces (find + insert).
+        // Indexar con el operator[] crea la entrada si no existe (O(1) para find+insert)
         auto& infT  = indice[termino];
         infT.ftc++;
         auto& infTD = infT.l_docs[infDoc.idDoc];
@@ -172,33 +188,29 @@ void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
 
     infDoc.numPalDiferentes = (int)distintos.size();
 
-    // Actualizar estadísticas globales
+    // Actualizar estadísticas de la colección
     informacionColeccionDocs.numDocs++;
     informacionColeccionDocs.numTotalPal              += infDoc.numPal;
     informacionColeccionDocs.numTotalPalSinParada     += infDoc.numPalSinParada;
     informacionColeccionDocs.numTotalPalDiferentes     = (int)indice.size(); // términos únicos globales
     informacionColeccionDocs.tamBytes                 += infDoc.tamBytes;
 
-    // Optimización (doc4): emplace evita copiar la InfDoc
     indiceDocs.emplace(rutaDoc, move(infDoc));
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  INDEXACIÓN
-// ─────────────────────────────────────────────────────────────────────────────
-
 bool IndexadorHash::Indexar(const string& ficheroDocumentos) {
+    // Indexa los documentos listados en un archivo
     ifstream fLista(ficheroDocumentos);
     if (!fLista.is_open()) {
         cerr << "Error: no se puede abrir la lista: " << ficheroDocumentos << endl;
         return false;
     }
 
-    // Optimización (doc4): un solo stemmer reutilizado en todos los documentos
+    // Indexar cada fichero
     stemmerPorter stem;
     string ruta;
     while (getline(fLista, ruta)) {
-        if (!ruta.empty() && ruta.back() == '\r') ruta.pop_back(); // trim \r Windows
+        if (!ruta.empty() && ruta.back() == '\r') ruta.pop_back();
         if (ruta.empty()) continue;
         indexarFichero(ruta, stem);
     }
@@ -212,16 +224,14 @@ bool IndexadorHash::IndexarDirectorio(const string& dirAIndexar) {
     if(err==-1 || !S_ISDIR(dir.st_mode))
         return false;
     else {
-        // Hago una lista en un fichero con find>fich
+        // Crea una lista en un fichero con find>fich
         string cmd="find "+dirAIndexar+" -type f -follow | sort > .lista_fich";
         system(cmd.c_str());
         return Indexar(".lista_fich");
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  INDEXACIÓN DE PREGUNTAS
-// ─────────────────────────────────────────────────────────────────────────────
+// Preguntas
 
 bool IndexadorHash::IndexarPregunta(const string& preg) {
     VaciarIndicePreg();
@@ -234,15 +244,17 @@ bool IndexadorHash::IndexarPregunta(const string& preg) {
     unordered_set<string> distintos;
     int pos = 0;
 
+    // Recorrer la pregunta
     for (auto& tk : tokens) {
         string termino = move(tk);
 
         infPregunta.numTotalPal++;
-        if (stopWords.count(termino)) { pos++; continue; }
+        if (stopWords.count(termino)) { pos++; continue; } // salta stopword
         if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
 
         infPregunta.numTotalPalSinParada++;
         distintos.insert(termino);
+
 
         auto& infTP = indicePregunta[termino];
         infTP.ft++;
@@ -254,12 +266,25 @@ bool IndexadorHash::IndexarPregunta(const string& preg) {
     return true;
 }
 
+
+//   _____                      _ _            
+//  / ____|                    | | |           
+// | |     ___  _ __  ___ _   _| | |_ __ _ ___ 
+// | |    / _ \| '_ \/ __| | | | | __/ _` / __|
+// | |___| (_) | | | \__ \ |_| | | || (_| \__ \
+//  \_____\___/|_| |_|___/\__,_|_|\__\__,_|___/
+//_______________________________________________________
+
+// Pregunta
+
 bool IndexadorHash::DevuelvePregunta(string& preg) const {
     preg = pregunta;
     return !pregunta.empty();
 }
 
 bool IndexadorHash::DevuelvePregunta(const string& word, InformacionTerminoPregunta& inf) const {
+    // Devuelve la información sobre un término en una pregunta
+
     string wordNorm = word;
     if (tok.PasarAminuscSinAcentos()) {
         list<string> tokens;
@@ -278,9 +303,7 @@ bool IndexadorHash::DevuelvePregunta(InformacionPregunta& inf) const {
     return !pregunta.empty();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  CONSULTAS AL ÍNDICE
-// ─────────────────────────────────────────────────────────────────────────────
+// Índice
 
 bool IndexadorHash::Devuelve(const string& word, InformacionTermino& inf) const {
     string wordNorm = word;
@@ -314,9 +337,7 @@ bool IndexadorHash::Existe(const string& word) const {
     return indice.count(word) > 0;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  BORRADO
-// ─────────────────────────────────────────────────────────────────────────────
+// Borrar
 
 bool IndexadorHash::BorraDoc(const string& nomDoc) {
     auto itD = indiceDocs.find(nomDoc);
@@ -359,9 +380,7 @@ void IndexadorHash::VaciarIndicePreg() {
     pregunta.clear();
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  GETTERS SIMPLES
-// ─────────────────────────────────────────────────────────────────────────────
+// Getters
 
 int    IndexadorHash::NumPalIndexadas()          const { return (int)indice.size(); }
 string IndexadorHash::DevolverFichPalParada()    const { return ficheroStopWords; }
@@ -373,13 +392,11 @@ bool   IndexadorHash::DevolverAlmacenarPosTerm() const { return almacenarPosTerm
 string IndexadorHash::DevolverDirIndice()        const { return directorioIndice; }
 int    IndexadorHash::DevolverTipoStemming()     const { return tipoStemmer; }
 
+// Imprimir listas
+
 void IndexadorHash::ListarPalParada() const {
     for (const auto& sw : stopWordsInit) cout << sw << "\n";
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-//  LISTADO / IMPRESIÓN
-// ─────────────────────────────────────────────────────────────────────────────
 
 void IndexadorHash::ListarInfColeccDocs() const {
     cout << informacionColeccionDocs << endl;
