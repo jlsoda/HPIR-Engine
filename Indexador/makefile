@@ -10,10 +10,10 @@ OBJ=$(patsubst %,$(LIBDIR)/%,$(_OBJ))
 
 all: indexador
 
-indexador: tads/main.cpp $(OBJ)
-	$(CC) $(OPTIONS) $(DEBUG) -I$(INCLUDEDIR) tads/main.cpp $(OBJ) -o indexador
+indexador: src/main.cpp $(OBJ)
+	$(CC) $(OPTIONS) $(DEBUG) -I$(INCLUDEDIR) src/main.cpp $(OBJ) -o indexador
 
-$(LIBDIR)/%.o: tads/%.cpp $(INCLUDEDIR)/%.h
+$(LIBDIR)/%.o: src/%.cpp $(INCLUDEDIR)/%.h
 	$(CC) $(OPTIONS) $(DEBUG) -c -I$(INCLUDEDIR) -o $@ $<
 
 clean:

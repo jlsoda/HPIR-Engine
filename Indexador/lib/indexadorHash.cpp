@@ -1,19 +1,3 @@
-// ═══════════════════════════════════════════════════════════════════════════
-//  indexadorHash.cpp
-//
-//  CAMBIOS NECESARIOS EN OTROS .h ANTES DE COMPILAR:
-//
-//  2. indexadorInformacion.h — bugs a corregir:
-//     · extraerStopWords (en indexadorHash.h): cerr << … falta ";"
-//
-//  3. indexadorHash.h — en la sección private, declarar el helper:
-//         void indexarFichero(const string& ruta, stemmerPorter& stem);
-//
-//  4. indexadorHash.h — constructor principal: quitar "return 1" (void) y
-//     cambiar "this->tok = new Tokenizador(...)" por asignación directa
-//     (tok ya es un value-member, no puntero).
-// ═══════════════════════════════════════════════════════════════════════════
-
 #include "./../include/indexadorHash.h"
 #include <filesystem>
 #include <fstream>

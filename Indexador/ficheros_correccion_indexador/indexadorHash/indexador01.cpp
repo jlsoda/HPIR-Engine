@@ -20,5 +20,4 @@ cout << b.DevolverTipoStemming () << endl;
 cout << b.DevolverAlmacenarPosTerm () << endl; 
 cout << b.DevolverPasarAminuscSinAcentos () << endl; 
 cout << b.DevolverCasosEspeciales () << endl; 
-
 }
