@@ -3,6 +3,13 @@
 #include <fstream>
 #include <sys/stat.h>
 
+#include <iostream>   // Para cerr y endl
+#include <string>     // Para std::string, resize y append
+#include <cstring>    // Para strcmp
+#include <dirent.h>   // Para DIR, opendir, readdir, closedir y struct dirent
+#include <sys/stat.h> // Para stat, struct stat y la macro S_ISDIR
+#include <sys/types.h> // Tipos de datos para llamadas al sistema (recomendado)
+
 namespace fs = std::filesystem;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -53,11 +60,11 @@ IndexadorHash::IndexadorHash(const string& fichStopWords, const string& delimita
                              const bool& detectComp, const bool& minuscSinAcentos,
                              const string& dirIndice, const int& tStemmer,
                              const bool& almPosTerm)
-    : tok(delimitadores, detectComp, minuscSinAcentos),
-      directorioIndice(dirIndice.empty() ? "." : dirIndice),
-      tipoStemmer(tStemmer),
-      almacenarPosTerm(almPosTerm),
-      ficheroStopWords(fichStopWords)
+: tok(delimitadores, detectComp, minuscSinAcentos),
+directorioIndice(dirIndice.empty() ? "." : dirIndice),
+tipoStemmer(tStemmer),
+almacenarPosTerm(almPosTerm),
+ficheroStopWords(fichStopWords)
 {
     if (!extraerStopWords(fichStopWords))
         cerr << "AVISO: sin stop words (continuando sin ellas)." << endl;
@@ -74,23 +81,23 @@ IndexadorHash::IndexadorHash(const string& fichStopWords, const string& delimita
         }
         stopWords = move(swStemmed);
     }
-    
+
 }
 
 IndexadorHash::IndexadorHash(const string& directorioIndexacion) {
     if (!RecuperarIndexacion(directorioIndexacion))
         cerr << "Error: no se pudo recuperar la indexación de: "
-             << directorioIndexacion << endl;
+        << directorioIndexacion << endl;
 }
 
 IndexadorHash::IndexadorHash(const IndexadorHash& o)
-    : indice(o.indice), indiceDocs(o.indiceDocs),
-      informacionColeccionDocs(o.informacionColeccionDocs),
-      pregunta(o.pregunta), indicePregunta(o.indicePregunta),
-      infPregunta(o.infPregunta), stopWords(o.stopWords),
-      ficheroStopWords(o.ficheroStopWords), tok(o.tok),
-      directorioIndice(o.directorioIndice),
-      tipoStemmer(o.tipoStemmer), almacenarPosTerm(o.almacenarPosTerm)
+: indice(o.indice), indiceDocs(o.indiceDocs),
+informacionColeccionDocs(o.informacionColeccionDocs),
+pregunta(o.pregunta), indicePregunta(o.indicePregunta),
+infPregunta(o.infPregunta), stopWords(o.stopWords),
+ficheroStopWords(o.ficheroStopWords), tok(o.tok),
+directorioIndice(o.directorioIndice),
+tipoStemmer(o.tipoStemmer), almacenarPosTerm(o.almacenarPosTerm)
 {}
 
 IndexadorHash::~IndexadorHash() {}
@@ -147,7 +154,7 @@ void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
         string termino = move(tk);
         infDoc.numPal++;
         if (stopWords.count(termino)) { pos++; continue; }
-        
+
         if (tipoStemmer != 0) stem.stemmer(termino, tipoStemmer);
 
         infDoc.numPalSinParada++;
@@ -199,15 +206,17 @@ bool IndexadorHash::Indexar(const string& ficheroDocumentos) {
 }
 
 bool IndexadorHash::IndexarDirectorio(const string& dirAIndexar) {
-    if (!fs::exists(dirAIndexar) || !fs::is_directory(dirAIndexar)) {
+    struct stat dir;
+    // Compruebo la existencia del directorio
+    int err=stat(dirAIndexar.c_str(), &dir);
+    if(err==-1 || !S_ISDIR(dir.st_mode))
         return false;
+    else {
+        // Hago una lista en un fichero con find>fich
+        string cmd="find "+dirAIndexar+" -type f -follow | sort > .lista_fich";
+        system(cmd.c_str());
+        return Indexar(".lista_fich");
     }
-    stemmerPorter stem;
-    for (const auto& entry : fs::recursive_directory_iterator(dirAIndexar)) {
-        if (!entry.is_regular_file()) continue;
-        indexarFichero(entry.path().string(), stem);
-    }
-    return true;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -383,7 +392,7 @@ void IndexadorHash::ListarTerminos() const {
 
 bool IndexadorHash::ListarTerminos(const string& nomDoc) const {
     auto itD = indiceDocs.find(nomDoc);
-    if (itD == indiceDocs.end()) { 
+    if (itD == indiceDocs.end()) {
         cerr << "Documento no indexado: " << nomDoc << endl;
         return false;
     }
