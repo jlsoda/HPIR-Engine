@@ -124,10 +124,6 @@ class Tokenizador {
         void PasarAminuscSinAcentos(const bool& nuevoPasarAminuscSinAcentos);
         bool PasarAminuscSinAcentos() const;
 
-        // Borrar!
-        bool esDelimitador(char c) const { return propiedades[(unsigned char)c] & ES_DELIMITADOR; }
-        unsigned char getProps(char c) const { return propiedades[(unsigned char)c]; }
-
     private:
         std::string delimiters;
         bool casosEspeciales;

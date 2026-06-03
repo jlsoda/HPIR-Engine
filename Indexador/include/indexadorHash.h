@@ -110,6 +110,7 @@ private:
         //  - tipoStemmer
         //  - almacenarPosTerm
     };
+protected:
     unordered_map<string, InformacionTermino> indice;// accesible por termino 
     unordered_map<string, InfDoc> indiceDocs;       // accesible por nom del doc
     InfColeccionDocs informacionColeccionDocs;      // stats de la colección

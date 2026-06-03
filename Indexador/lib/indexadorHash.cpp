@@ -147,9 +147,11 @@ void IndexadorHash::indexarFichero(const string& rutaDoc, stemmerPorter& stem) {
         cerr << "Aviso: no se puede abrir: " << rutaDoc << endl;
         return;
     }
-    string contenido((istreambuf_iterator<char>(fDoc)), istreambuf_iterator<char>());
-    // El iterador Lector va leyendo y comparándose con el vacío.
-    // Llega al final físico del archivo y recibe EOF que sí resulta igual al iterador vacío entonces para.
+    fDoc.seekg(0, ios::end);
+    size_t sz = fDoc.tellg();   // donde está el cursor -> tamaño del archivo
+    fDoc.seekg(0);              // lo movemos al inicio
+    string contenido(sz, '\0');     // crear el string del tamaño
+    fDoc.read(contenido.data(), sz);// guardar de golpe
     fDoc.close();
 
     // Rellenar iformación del documento
